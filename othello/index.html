@@ -1,1 +1,100 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#2B244D">
+  <title>OTHELLO</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand-mark">O</div>
+      <div><p class="eyebrow">BOARD GAME</p><h1>OTHELLO</h1></div>
+      <span class="top-tag">REVERSI</span>
+    </header>
 
+    <section id="home" class="panel home-panel">
+      <p class="eyebrow">WELCOME</p>
+      <h2>オセロを始めよう。</h2>
+      <p class="muted">木目調の盤面で、じっくり対局。</p>
+      <div class="home-preview" aria-hidden="true">
+        <div class="preview-grid">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+      <button id="startSetup" class="primary wide">対局を始める <span>→</span></button>
+      <div class="home-actions">
+        <button id="showHistory" class="secondary">対局履歴</button>
+        <button id="openSettings" class="secondary">設定</button>
+      </div>
+    </section>
+
+    <section id="setup" class="panel hidden">
+      <div class="section-heading"><div><p class="eyebrow">NEW GAME</p><h2>対局設定</h2></div><button class="text-button" data-home>← ホーム</button></div>
+      <div class="field">
+        <label for="boardSize">盤面サイズ</label>
+        <select id="boardSize"><option value="6">6 × 6</option><option value="12" selected>12 × 12</option><option value="18">18 × 18</option></select>
+      </div>
+      <div class="field">
+        <label>対局モード</label>
+        <div class="segmented"><button class="selected" data-mode="cpu">CPUと対戦</button><button data-mode="local">2人で対戦</button></div>
+      </div>
+      <div id="cpuOptions">
+        <div class="field"><label for="cpuLevel">CPUの強さ</label><select id="cpuLevel"></select></div>
+        <div class="field"><label for="cpuColor">CPUの色</label><select id="cpuColor"><option value="W">白</option><option value="B">黒</option></select></div>
+      </div>
+      <div class="field"><label for="firstPlayer">先手（黒）・後手（白）</label><select id="firstPlayer"><option value="B">黒から</option><option value="W">白から</option></select></div>
+      <div class="field">
+        <label>持ち時間</label>
+        <div class="inline-fields"><input id="minutes" type="number" min="1" max="180" value="10"><span>分 / 人</span><label class="check"><input id="noTimer" type="checkbox"> 制限なし</label></div>
+      </div>
+      <button id="beginGame" class="primary wide">この設定で開始 →</button>
+    </section>
+
+    <section id="game" class="hidden">
+      <div class="game-head">
+        <div><p class="eyebrow">IN GAME</p><h2 id="gameTitle">12 × 12 オセロ</h2></div>
+        <button id="pauseBtn" class="secondary">一時停止</button>
+      </div>
+      <div class="scorebar">
+        <div class="score-card" id="blackCard"><span class="stone black-stone"></span><div><small>BLACK</small><strong id="blackCount">2</strong><time id="blackTime">10:00</time></div></div>
+        <div class="turn-label"><small>TURN</small><strong id="turnText">黒の番</strong><span id="thinking" class="thinking hidden">CPU思考中…</span></div>
+        <div class="score-card" id="whiteCard"><span class="stone white-stone"></span><div><small>WHITE</small><strong id="whiteCount">2</strong><time id="whiteTime">10:00</time></div></div>
+      </div>
+      <div class="board-shell">
+        <div id="boardViewport"><div id="board" role="grid" aria-label="オセロ盤"></div></div>
+      </div>
+      <div class="game-controls">
+        <button id="undoBtn" class="secondary">↶ 一手戻す</button>
+        <button id="passBtn" class="secondary">パス確認</button>
+        <button id="restartBtn" class="secondary">最初から</button>
+      </div>
+      <p id="gameMessage" class="message" aria-live="polite">置ける場所を選んでください。</p>
+    </section>
+
+    <section id="history" class="panel hidden">
+      <div class="section-heading"><div><p class="eyebrow">RECORDS</p><h2>対局履歴</h2></div><button class="text-button" data-home>← ホーム</button></div>
+      <div id="historyList" class="history-list"></div>
+      <button id="clearHistory" class="secondary wide">履歴をすべて削除</button>
+    </section>
+
+    <section id="settings" class="panel hidden">
+      <div class="section-heading"><div><p class="eyebrow">CUSTOMIZE</p><h2>盤面・石の色</h2></div><button class="text-button" data-home>← ホーム</button></div>
+      <p class="muted">初期設定はナチュラルな木目調です。色を変更すると石の色も見やすい組み合わせに調整できます。</p>
+      <div class="color-row"><label for="boardColor">盤面の色</label><input id="boardColor" type="color" value="#a8794f"><input id="boardHex" class="hex" value="#A8794F" maxlength="7"></div>
+      <div class="color-row"><label for="blackColor">黒石の色</label><input id="blackColor" type="color" value="#30251f"><input id="blackHex" class="hex" value="#30251F" maxlength="7"></div>
+      <div class="color-row"><label for="whiteColor">白石の色</label><input id="whiteColor" type="color" value="#f2e6c9"><input id="whiteHex" class="hex" value="#F2E6C9" maxlength="7"></div>
+      <label class="check setting-check"><input id="showHints" type="checkbox" checked> 置ける場所を表示する</label>
+      <button id="saveSettings" class="primary wide">設定を保存</button>
+      <button id="resetSettings" class="secondary wide">初期設定に戻す</button>
+    </section>
+
+    <div id="pauseOverlay" class="overlay hidden"><div class="dialog"><p class="eyebrow">PAUSED</p><h2>一時停止中</h2><p class="muted">時計を止めています。</p><button id="resumeBtn" class="primary wide">対局を再開</button><button id="pauseHome" class="secondary wide">ホームへ戻る</button></div></div>
+    <div id="resultOverlay" class="overlay hidden"><div class="dialog"><p class="eyebrow">GAME OVER</p><h2 id="resultTitle">対局終了</h2><p id="resultDetail" class="muted"></p><button id="againBtn" class="primary wide">同じ設定でもう一度</button><button id="changeSetup" class="secondary wide">設定を変える</button><button id="resultHome" class="text-button wide">ホームへ戻る</button></div></div>
+    <footer>OTHELLO <span>·</span> LOCAL GAME</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
