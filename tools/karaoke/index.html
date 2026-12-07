@@ -10,58 +10,102 @@
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#ffe3ed 0,#fff7fa 280px,var(--bg) 100%);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:var(--ink);min-height:100vh}
 .wrap{max-width:540px;margin:0 auto;padding:20px 16px calc(30px + env(safe-area-inset-bottom))}header{padding:12px 4px 20px}.eyebrow{font-size:11px;letter-spacing:.14em;color:#c34d7a;font-weight:900}.title{font-size:28px;line-height:1.25;margin:7px 0 6px;font-weight:900;letter-spacing:-.04em}.sub{color:var(--muted);font-size:13px;margin:0}
 .panel{background:var(--card);border:1px solid #fff;border-radius:22px;padding:18px;margin:0 0 13px;box-shadow:var(--shadow)}.section-title{font-size:14px;font-weight:850;margin:0 0 12px;display:flex;align-items:center;gap:8px}.num{display:inline-grid;place-items:center;width:23px;height:23px;border-radius:8px;background:var(--accent2);color:#c34d7a;font-size:12px}
-.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.seg.three{grid-template-columns:repeat(3,minmax(0,1fr))}.seg button,.coupon button{border:1.5px solid var(--line);background:#fff;border-radius:13px;padding:12px 7px;font-size:14px;font-weight:800;color:var(--muted);cursor:pointer;min-height:47px}.seg button.active,.coupon button.active{border-color:var(--accent);background:var(--accent2);color:#bd4e78}.hint{font-size:12px;color:var(--muted);margin:9px 2px 0;line-height:1.55}.people-row{display:flex;align-items:center;gap:12px}.people-row input,.time-row input{border:1.5px solid var(--line);border-radius:13px;padding:12px 10px;font-size:19px;font-weight:800;text-align:center;color:var(--ink);background:#fffafd;outline:none}.people-row input{width:120px}.time-row{display:grid;grid-template-columns:1fr auto 1fr auto;align-items:center;gap:8px}.time-row input{width:100%;min-width:0}.people-row input:focus,.time-row input:focus{border-color:var(--accent)}.unit{font-size:13px;color:var(--muted);font-weight:750}.coupon{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:7px}.coupon button{font-size:13px;padding:10px 2px}
-.result{background:linear-gradient(145deg,#e96f98,#f5a5bd);color:#fff;border-radius:23px;padding:21px;box-shadow:0 15px 35px rgba(205,91,132,.22);margin-top:16px}.result-label{font-size:12px;opacity:.9;font-weight:750}.amount{font-size:42px;font-weight:950;letter-spacing:-.04em;margin:5px 0 0;font-variant-numeric:tabular-nums}.per{font-size:13px;opacity:.9;margin-left:5px}.group-total{margin-top:14px;padding:14px 15px;border-radius:16px;background:rgba(255,255,255,.18)}.group-label{font-size:12px;opacity:.9;font-weight:750}.group-amount{font-size:29px;font-weight:950;margin-top:3px;font-variant-numeric:tabular-nums}.breakdown{margin-top:16px;padding-top:13px;border-top:1px solid rgba(255,255,255,.3);display:grid;gap:9px}.line{display:flex;justify-content:space-between;gap:12px;font-size:13px}.line span:first-child{opacity:.9}.line strong{font-variant-numeric:tabular-nums}.usage-notes{font-size:12px;line-height:1.75;color:var(--muted)}.usage-notes p{margin:0 0 12px}.usage-notes p:last-child{margin-bottom:0}.usage-notes strong{color:var(--ink);font-size:13px}.notice{background:#fff0f5;border:1px solid #f6cad9;color:#a64d70;padding:13px;border-radius:14px;font-size:13px;line-height:1.6}.reset{display:block;margin:13px auto 0;border:0;background:transparent;color:var(--muted);font-size:13px;padding:10px 18px;cursor:pointer}.note{font-size:11px;color:var(--muted);text-align:center;line-height:1.6;margin:14px 8px 0}.hidden{display:none!important}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.seg.three{grid-template-columns:repeat(3,minmax(0,1fr))}.seg button,.coupon button{border:1.5px solid var(--line);background:#fff;border-radius:13px;padding:12px 7px;font-size:14px;font-weight:800;color:var(--muted);cursor:pointer;min-height:47px}.seg button.active,.coupon button.active{border-color:var(--accent);background:var(--accent2);color:#bd4e78}.hint{font-size:12px;color:var(--muted);margin:9px 2px 0;line-height:1.55}.people-row{display:flex;align-items:center;gap:12px}.people-row input,.time-row input{border:1.5px solid var(--line);border-radius:13px;padding:12px 10px;font-size:19px;font-weight:800;text-align:center;color:var(--ink);background:#fffafd;outline:none}.people-row input{width:120px}.time-row{display:grid;grid-template-columns:1fr auto 1fr auto;align-items:center;gap:8px}.time-row input{width:100%;min-width:0}.people-row input:focus,.time-row input:focus{border-color:var(--accent)}.unit{font-size:13px;color:var(--muted);font-weight:750}.coupon{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.coupon button{font-size:13px;padding:10px 2px}
+.result{background:linear-gradient(145deg,#e96f98,#f5a5bd);color:#fff;border-radius:23px;padding:21px;box-shadow:0 15px 35px rgba(205,91,132,.22);margin-top:16px}.result-label{font-size:12px;opacity:.9;font-weight:750}.amount{font-size:42px;font-weight:950;letter-spacing:-.04em;margin:5px 0 0;font-variant-numeric:tabular-nums}.per{font-size:13px;opacity:.9;margin-left:5px}.group-total{margin-top:14px;padding:14px 15px;border-radius:16px;background:rgba(255,255,255,.18)}.group-label{font-size:12px;opacity:.9;font-weight:750}.group-amount{font-size:29px;font-weight:950;margin-top:3px;font-variant-numeric:tabular-nums}.breakdown{margin-top:16px;padding-top:13px;border-top:1px solid rgba(255,255,255,.3);display:grid;gap:9px}.line{display:flex;justify-content:space-between;gap:12px;font-size:13px}.line span:first-child{opacity:.9}.line strong{font-variant-numeric:tabular-nums}.news-list{display:grid;gap:10px}.news-item{background:#fff7fa;border:1px solid var(--line);border-radius:15px;padding:12px 13px}.news-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px}.news-title{font-size:13px;font-weight:850}.news-date{font-size:11px;color:var(--muted)}.news-content{font-size:13px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}.news-empty{font-size:12px;color:var(--muted);padding:4px 2px}.seg button:disabled,.coupon button:disabled{opacity:.38;cursor:not-allowed}.usage-notes{font-size:12px;line-height:1.75;color:var(--muted)}.usage-notes p{margin:0 0 12px}.usage-notes p:last-child{margin-bottom:0}.usage-notes strong{color:var(--ink);font-size:13px}.notice{background:#fff0f5;border:1px solid #f6cad9;color:#a64d70;padding:13px;border-radius:14px;font-size:13px;line-height:1.6}.reset{display:block;margin:13px auto 0;border:0;background:transparent;color:var(--muted);font-size:13px;padding:10px 18px;cursor:pointer}.note{font-size:11px;color:var(--muted);text-align:center;line-height:1.6;margin:14px 8px 0}.hidden{display:none!important}
 @media(min-width:500px){.wrap{padding-top:30px}.panel{padding:21px}}
 </style></head><body><main class="wrap">
 <header><div class="eyebrow">KARAOKE · PRICE TOOL</div><h1 class="title">カラオケ料金計算</h1><p class="sub">お店を選んで、1人あたり・全員分の料金を計算</p></header>
 <section class="panel"><h2 class="section-title"><span class="num">1</span>お店を選択</h2><div class="seg three" id="shopChoices"><button class="active" data-value="maneki" aria-pressed="true">まねきねこ</button><button data-value="bigeco" aria-pressed="false">ビッグエコー</button><button data-value="joysound" aria-pressed="false">JOYSOUND</button></div></section>
 <section class="panel"><h2 class="section-title"><span class="num">2</span>曜日区分</h2><div class="seg" id="dayChoices"><button class="active" data-value="weekday" aria-pressed="true">平日</button><button data-value="holiday" aria-pressed="false">土日祝</button></div></section>
-<section class="panel" id="companionPanel"><h2 class="section-title"><span class="num">3</span>Attsuu.同伴</h2><div class="seg" id="companionChoices"><button class="active" data-value="yes" aria-pressed="true">同伴あり</button><button data-value="no" aria-pressed="false">同伴なし</button></div></section>
+<section class="panel" id="memberPanel"><h2 class="section-title"><span class="num">3</span>会員区分</h2><div class="seg" id="memberChoices"><button class="active" data-value="none" aria-pressed="true">会員無し</button><button data-value="bronze" aria-pressed="false">ブロンズ</button><button data-value="silver" aria-pressed="false">シルバー</button><button data-value="gold" aria-pressed="false">ゴールド</button></div></section>
 <section class="panel"><h2 class="section-title"><span class="num">4</span>利用人数</h2><div class="people-row"><input id="people" type="number" inputmode="numeric" min="1" max="99" step="1" value="2" aria-label="利用人数"><span class="unit">人</span></div><p class="hint" id="peopleHint">クーポンは人数で均等に分けて、1人あたりの料金から差し引きます。</p></section>
 <section class="panel" id="timePanel"><h2 class="section-title"><span class="num">5</span>利用時間</h2><div class="time-row"><input id="hours" type="number" inputmode="numeric" min="0" max="999" value="1" aria-label="時間"><span class="unit">時間</span><input id="minutes" type="number" inputmode="numeric" min="0" max="59" value="0" aria-label="分"><span class="unit">分</span></div><p class="hint">30分単位で計算し、1分でも超えたら次の30分に繰り上げます。</p></section>
-<section class="panel hidden" id="couponPanel"><h2 class="section-title"><span class="num">6</span>クーポン</h2><div class="coupon" id="couponChoices"><button class="active" data-value="0" aria-pressed="true">なし</button></div><p class="hint" id="couponHint"></p></section>
+<section class="panel" id="manekiCouponPanel"><h2 class="section-title"><span class="num">6</span>クーポン</h2><div class="coupon" id="manekiCouponChoices"><button class="active" data-value="none" aria-pressed="true">なし</button><button data-value="100" aria-pressed="false">¥100引</button><button data-value="500" aria-pressed="false">¥500引</button><button data-value="1000" aria-pressed="false">¥1,000引</button><button data-value="10percent" aria-pressed="false" id="roomTenButton">室料10%引</button></div><p class="hint" id="manekiCouponHint">通常クーポンは利用人数で均等に分け、会員割引の計算後に差し引きます。</p></section>
+<section class="panel hidden" id="couponPanel"><h2 class="section-title"><span class="num">6</span>クーポン</h2><div class="coupon" id="couponChoices"><button class="active" data-value="0" aria-pressed="true">なし</button><button data-value="10" aria-pressed="false">10%OFF</button><button data-value="30" aria-pressed="false">30%OFF</button><button data-value="50" aria-pressed="false">50%OFF</button></div><p class="hint" id="couponHint"></p></section>
 <section class="panel hidden" id="drinkPanel"><h2 class="section-title"><span class="num">7</span>ドリンク</h2><div class="seg" id="drinkChoices"><button class="active" data-value="one" aria-pressed="true">ワンドリンク</button><button data-value="bar" aria-pressed="false">ドリンクバー</button></div><p class="hint">ワンドリンクは＋¥500。ドリンクバーは＋¥660です。</p></section>
 <div class="notice hidden" id="unknownNotice"></div>
 <section class="result" aria-live="polite"><div class="result-label">お支払い目安（1人あたり）</div><div><span class="amount" id="total">¥493</span><span class="per">/ 人</span></div><div class="group-total"><div class="group-label">全員分の合計（<span id="peopleLabel">2</span>人）</div><div class="group-amount" id="groupTotal">¥986</div></div><div class="breakdown" id="breakdown"></div></section>
+<section class="panel" id="newsPanel" aria-labelledby="newsTitle"><h2 class="section-title" id="newsTitle"><span class="num">!</span>お知らせ</h2><div class="news-list" id="newsList"><p class="news-empty">お知らせを読み込み中…</p></div></section>
 <button class="reset" id="reset" type="button">入力をリセット</button>
 <section class="panel" aria-labelledby="usageTitle">
   <h2 class="section-title" id="usageTitle"><span class="num">!</span>利用上の注意</h2>
   <div class="usage-notes">
-    <p><strong>料金について</strong><br>表示される料金は概算です。実際の料金との正確性について、苦情くらいなら受け付けますが、一切の保証はできません。</p>
+    <p><strong>料金について</strong><br>表示される料金は概算です。実際の請求額・料金の正確性について、一切の保証はできません。来店前に各店舗の最新料金やクーポン適用条件をご確認ください。</p>
     <p><strong>まねきねこ</strong><br>なぜか数円〜数十円ほど高めに設定していますが、3店舗の中ではいちばん的確です。</p>
-    <p><strong>ビッグエコー（ビエコ）</strong><br>かなり概算です。普段自分で使わないので、利用方法や受付での案内によって、実際の金額と大きく異なる可能性がいちばん高いです。すみません。</p>
-    <p><strong>JOYSOUND</strong><br>「JOY学を使わない人はいないでしょう」という精神のもと、短時間利用は想定していません。短時間でJOYSOUNDを使いたい場合は、まねきに行くことを強く強くをおすすめします。</p>
-    <p><strong>対象外の日程</strong><br>年末年始・ゴールデンウィーク・お盆などの特別期間は、料金計算がまったく機能しません。自分で問い合わせなさい。</p>
+    <p><strong>ビッグエコー（ビエコ）</strong><br>かなり概算です。自分自身が普段あまり利用しないため、利用方法や受付での案内によって、実際の金額と大きく異なる可能性がいちばん高いです。すみません。</p>
+    <p><strong>JOYSOUND</strong><br>「JOY学を使わない人はいないでしょう」という精神のもと、短時間利用は想定していません。短時間でJOYSOUNDを使いたい場合は、まねきねこをおすすめします。</p>
+    <p><strong>対象外の日程</strong><br>年末年始・ゴールデンウィーク・お盆などの特別期間は、料金計算がまったく機能しません。</p>
     <p><strong>今後について</strong><br>暇があれば、ほかのカラオケ店バージョンや、さらに踏み込んだ内容も作ります。</p>
   </div>
 </section>
 <p class="note">このツールは個人作成の参考用です。料金は必ず店舗でご確認ください。</p>
 </main><script>
-const state={shop:'maneki',day:'weekday',companion:'yes',coupon:0,drink:'one'};const $=id=>document.getElementById(id);
+const state={shop:'maneki',day:'weekday',member:'none',manekiCoupon:'none',coupon:0,drink:'one'};const $=id=>document.getElementById(id);
 function setGroup(id,key,value){state[key]=value;document.querySelectorAll(`#${id} button`).forEach(b=>{const on=b.dataset.value===String(value);b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));});render();}
-[['shopChoices','shop'],['dayChoices','day'],['companionChoices','companion'],['couponChoices','coupon'],['drinkChoices','drink']].forEach(([id,key])=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b)setGroup(id,key,key==='coupon'?Number(b.dataset.value):b.dataset.value)}));
+[['shopChoices','shop'],['dayChoices','day'],['memberChoices','member'],['couponChoices','coupon'],['drinkChoices','drink'],['manekiCouponChoices','manekiCoupon']].forEach(([id,key])=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled)setGroup(id,key,(key==='coupon')?Number(b.dataset.value):b.dataset.value)}));
 ['hours','minutes','people'].forEach(id=>$(id).addEventListener('input',render));
 const yen=n=>'¥'+Math.round(n).toLocaleString('ja-JP');const ceil30=m=>Math.ceil(m/30);
 function render(){
  const h=Math.max(0,Math.min(999,Number($('hours').value)||0)),m=Math.max(0,Math.min(59,Number($('minutes').value)||0)),duration=h*60+m;
  const people=Math.max(1,Math.min(99,Math.floor(Number($('people').value)||1)));$('peopleLabel').textContent=people;
  const isManeki=state.shop==='maneki',isBig=state.shop==='bigeco',isJoy=state.shop==='joysound';
- const couponOptions=isManeki
-  ? [{value:0,label:'なし'},{value:500,label:'¥500引き'},{value:1000,label:'¥1,000引き'}]
-  : [{value:0,label:'なし'},{value:10,label:'10%OFF'},{value:30,label:'30%OFF'},{value:50,label:'50%OFF'}];
- if(!couponOptions.some(option=>option.value===state.coupon)) state.coupon=0;
- $('couponChoices').innerHTML=couponOptions.map(option=>`<button class="${state.coupon===option.value?'active':''}" data-value="${option.value}" aria-pressed="${state.coupon===option.value}">${option.label}</button>`).join('');
- $('companionPanel').classList.toggle('hidden',!isManeki);$('timePanel').classList.toggle('hidden',isJoy);$('couponPanel').classList.toggle('hidden',isManeki?!(state.day==='holiday'&&state.companion==='yes'):!isBig);$('drinkPanel').classList.toggle('hidden',!isBig);
- $('peopleHint').textContent=isBig?'今回のビッグエコー料金は2人利用時の情報を基準にしています。1人利用の料金は不明です。':isJoy?'JOYSOUNDは1人利用の休日料金が不明です。':'クーポンは人数で均等に分けて、1人あたりの料金から差し引きます。';
- $('couponHint').textContent=isBig?(state.drink==='bar'?'ドリンクバーではクーポン種類にかかわらず、室料＋ドリンクバー代の総額から10%OFFです。':'ワンドリンクでは、選んだ割合を室料から割引してから＋¥500します。'):'選んだクーポン額を人数で均等に分けます。';
+ $('memberPanel').classList.toggle('hidden',!isManeki);
+ $('timePanel').classList.toggle('hidden',isJoy);
+ $('manekiCouponPanel').classList.toggle('hidden',!isManeki);
+ $('couponPanel').classList.toggle('hidden',!isBig);
+ $('drinkPanel').classList.toggle('hidden',!isBig);
+ $('roomTenButton').disabled=state.day!=='holiday';
+ if(state.day!=='holiday'&&state.manekiCoupon==='10percent'){
+   state.manekiCoupon='none';
+   document.querySelectorAll('#manekiCouponChoices button').forEach(b=>{const on=b.dataset.value==='none';b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));});
+ }
+ $('peopleHint').textContent=isBig?'今回のビッグエコー料金は2人利用時の情報を基準にしています。1人利用の料金は不明です。':isJoy?'JOYSOUNDは1人利用の休日料金が不明です。':'通常クーポンはクーポン額を人数で均等に分け、1人あたりの料金から差し引きます。';
+ $('couponHint').textContent=state.drink==='bar'?'ドリンクバーではクーポン種類にかかわらず、室料＋ドリンクバー代の総額から10%OFFです。':'ワンドリンクでは、選んだ割合を室料から割引してから＋¥500します。';
+ $('manekiCouponHint').textContent=state.manekiCoupon==='10percent'?'土日祝の時間加算（回数×¥55）のみ10%引き。会員割引の計算後に通常クーポンとの併用はできません。':'通常クーポンは利用人数で均等に分け、会員割引の計算後に差し引きます。室料10%引との併用はできません。';
  let per=0,known=true,rows=[];
- if(isManeki){const base=state.day==='weekday'?(state.companion==='yes'?493:580):(state.companion==='yes'?493:580);const step=state.day==='holiday'?(state.companion==='yes'?47:55):0;const rounds=state.day==='holiday'?ceil30(duration):0;const couponOn=state.day==='holiday'&&state.companion==='yes';const discount=couponOn?state.coupon/people:0;per=Math.max(0,base+step*rounds-discount);rows.push(['基本料金（1人）',yen(base)]);if(step)rows.push([`時間加算（${rounds}回 × ${yen(step)}）`,'+'+yen(rounds*step)]);rows.push(['利用時間',`${h}時間${m}分`]);if(discount)rows.push(['クーポン割引（1人分）','-'+yen(discount)]);}
+ if(isManeki){
+   const rounds=ceil30(duration);
+   const holidayAdd=state.day==='holiday'?55*rounds:0;
+   const tenOff=state.manekiCoupon==='10percent'&&state.day==='holiday';
+   const base=580+(tenOff?holidayAdd*0.9:holidayAdd);
+   const factors={none:1,bronze:0.95,silver:0.9,gold:0.85};
+   const factor=factors[state.member]??1;
+   const afterMember=Math.ceil(base*factor);
+   const couponTotal=state.manekiCoupon==='100'?100:state.manekiCoupon==='500'?500:state.manekiCoupon==='1000'?1000:0;
+   const couponPerPerson=couponTotal/people;
+   per=Math.max(0,afterMember-couponPerPerson);
+   rows.push(['基本料金',yen(580)]);
+   if(state.day==='holiday')rows.push([`時間加算（${rounds}回 × ¥55）`,tenOff?yen(holidayAdd*0.9):'+'+yen(holidayAdd)]);
+   if(tenOff)rows.push(['時間加算部分の10%割引','適用済み']);
+   rows.push([`会員割引（${Math.round((1-factor)*100)}%）`,`${yen(base)} × ${factor} → ${yen(afterMember)}`]);
+   if(couponTotal)rows.push([`クーポン（¥${couponTotal.toLocaleString('ja-JP')}引を${people}人で分割）`,'-'+yen(couponPerPerson)]);
+   rows.push(['利用時間',`${h}時間${m}分（${rounds}回に切り上げ）`]);
+ }
  if(isBig){if(people===1){known=false;}else{const rate=state.day==='weekday'?70:100;let room;if(duration===0)room=0;else if(duration===180)room=state.day==='weekday'?350:500;else if(duration>=210)room=state.day==='weekday'?420:600;else room=ceil30(duration)*rate;const drink=state.drink==='one'?500:660;let subtotal;if(state.drink==='one'){subtotal=room*(1-state.coupon/100)+drink;rows.push(['室料（クーポン適用後）',yen(room*(1-state.coupon/100))]);rows.push(['ワンドリンク','+'+yen(drink)]);}else{subtotal=(room+drink)*(state.coupon?0.9:1);rows.push(['室料（割引前）',yen(room)]);rows.push(['ドリンクバー','+'+yen(drink)]);if(state.coupon)rows.push(['総額10%OFF','-'+yen((room+drink)*0.1)]);}per=subtotal;rows.unshift(['室料（割引前）',yen(room)]);}}
  if(isJoy){if(state.day==='weekday'){per=660;rows.push(['平日料金（時間・人数によらず）',yen(660)]);}else if(people>=2){per=1100;rows.push(['休日料金（1人あたり）',yen(1100)]);}else{known=false;}}
  $('unknownNotice').classList.toggle('hidden',known);if(!known){$('unknownNotice').textContent=isBig?'ビッグエコーの1人利用料金は未確認です。2人以上で計算してください。':'JOYSOUNDの休日・1人利用料金は未確認です。';$('total').textContent='不明';$('groupTotal').textContent='不明';$('breakdown').innerHTML='<div class="line"><span>料金情報</span><strong>未確認</strong></div>';return;}
  $('total').textContent=yen(per);$('groupTotal').textContent=yen(per*people);$('breakdown').innerHTML=rows.map(([a,b])=>`<div class="line"><span>${a}</span><strong>${b}</strong></div>`).join('');
 }
-$('reset').addEventListener('click',()=>{Object.assign(state,{shop:'maneki',day:'weekday',companion:'yes',coupon:0,drink:'one'});$('people').value=2;$('hours').value=1;$('minutes').value=0;[['shopChoices','maneki'],['dayChoices','weekday'],['companionChoices','yes'],['couponChoices','0'],['drinkChoices','one']].forEach(([id,v])=>document.querySelectorAll(`#${id} button`).forEach(b=>{const on=b.dataset.value===v;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));}));render();});
-if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});render();
+$('reset').addEventListener('click',()=>{Object.assign(state,{shop:'maneki',day:'weekday',member:'none',manekiCoupon:'none',coupon:0,drink:'one'});$('people').value=2;$('hours').value=1;$('minutes').value=0;[['shopChoices','maneki'],['dayChoices','weekday'],['memberChoices','none'],['couponChoices','0'],['drinkChoices','one'],['manekiCouponChoices','none']].forEach(([id,v])=>document.querySelectorAll(`#${id} button`).forEach(b=>{const on=b.dataset.value===v;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));}));render();});
+async function loadNotices(){
+ const list=$('newsList');
+ try{
+   const response=await fetch('./notices.json',{cache:'no-store'});
+   if(!response.ok)throw new Error('notices.json could not be loaded');
+   const notices=await response.json();
+   list.replaceChildren();
+   if(!Array.isArray(notices)||notices.length===0){const empty=document.createElement('p');empty.className='news-empty';empty.textContent='現在、お知らせはありません。';list.appendChild(empty);return;}
+   notices.forEach(item=>{
+     if(!item||typeof item!=='object')return;
+     const card=document.createElement('article');card.className='news-item';
+     const head=document.createElement('div');head.className='news-head';
+     const title=document.createElement('strong');title.className='news-title';title.textContent=String(item.title||'お知らせ');
+     const date=document.createElement('span');date.className='news-date';date.textContent=String(item.date||'');
+     const content=document.createElement('div');content.className='news-content';content.textContent=String(item.content||'');
+     head.append(title,date);card.append(head,content);list.appendChild(card);
+   });
+   if(!list.children.length){const empty=document.createElement('p');empty.className='news-empty';empty.textContent='現在、お知らせはありません。';list.appendChild(empty);}
+ }catch(error){list.replaceChildren();const empty=document.createElement('p');empty.className='news-empty';empty.textContent='お知らせを読み込めませんでした。';list.appendChild(empty);}
+}
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});render();loadNotices();
 </script></body></html>
