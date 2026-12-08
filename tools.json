@@ -1,0 +1,43 @@
+[
+  {
+    "title": "カラオケ料金計算",
+    "description": "カラオケ店の料金を計算・比較するツール。",
+    "url": "/attsuu.com/tools/karaoke/",
+    "category": "計算・便利ツール",
+    "tags": [
+      "カラオケ",
+      "料金",
+      "計算",
+      "比較"
+    ],
+    "status": "公開中",
+    "icon": "🎤"
+  },
+  {
+    "title": "オセロ",
+    "description": "ひとりでも、CPU相手でも遊べるオセロ。",
+    "url": "/attsuu.com/tools/othello/",
+    "category": "ゲーム",
+    "tags": [
+      "オセロ",
+      "ゲーム",
+      "CPU"
+    ],
+    "status": "公開中",
+    "icon": "⚫"
+  },
+  {
+    "title": "Minecraft収納量計算機",
+    "description": "アイテム数から必要なシュルカーやチェストを計算。",
+    "url": "/attsuu.com/minecraft/",
+    "category": "計算・便利ツール",
+    "tags": [
+      "Minecraft",
+      "マイクラ",
+      "収納",
+      "チェスト"
+    ],
+    "status": "公開中",
+    "icon": "🧱"
+  }
+]
