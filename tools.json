@@ -16,7 +16,7 @@
   {
     "title": "オセロ",
     "description": "ひとりでも、CPU相手でも遊べるオセロ。",
-    "url": "/attsuu.com/tools/othello/",
+    "url": "/attsuu.com/othello/",
     "category": "ゲーム",
     "tags": [
       "オセロ",
@@ -29,7 +29,7 @@
   {
     "title": "Minecraft収納量計算機",
     "description": "アイテム数から必要なシュルカーやチェストを計算。",
-    "url": "/attsuu.com/minecraft/",
+    "url": "/attsuu.com/tools/minecraft/",
     "category": "計算・便利ツール",
     "tags": [
       "Minecraft",
@@ -39,5 +39,31 @@
     ],
     "status": "公開中",
     "icon": "🧱"
-  }
+  },
+  {
+    "title": "鳩プリ解答 データベース (A)",
+    "description": "鳩プリの解答のデータベースです。(A問題)",
+    "url": "/attsuu.com/hatopuri-a.pdf/"
+    "category": "計算・便利ツール",
+    "tags": [
+      "鳩プリ",
+      "ハトプリ",
+      "はとプリ"
+     ],
+    "status": "公開中"
+    "icon": "📝"
+  },
+  {
+    "title": "鳩プリ解答 データベース (B)",
+    "description": "鳩プリの解答のデータベースです。(B問題)",
+    "url": "/attsuu.com/hatopuri-b.pdf/"
+    "category": "計算・便利ツール",
+    "tags": [
+      "鳩プリ",
+      "ハトプリ",
+      "はとプリ"
+     ],
+    "status": "公開中"
+    "icon": "📝"
+  },
 ]
