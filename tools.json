@@ -2,67 +2,45 @@
   {
     "title": "カラオケ料金計算",
     "description": "カラオケ店の料金を計算・比較するツール。",
-    "url": "/attsuu.com/tools/karaoke/",
+    "url": "/tools/karaoke/",
     "category": "計算・便利ツール",
-    "tags": [
-      "カラオケ",
-      "料金",
-      "計算",
-      "比較"
-    ],
+    "tags": ["カラオケ", "料金", "計算", "比較"],
     "status": "公開中",
     "icon": "🎤"
   },
   {
     "title": "オセロ",
     "description": "ひとりでも、CPU相手でも遊べるオセロ。",
-    "url": "/attsuu.com/othello/",
+    "url": "/othello/",
     "category": "ゲーム",
-    "tags": [
-      "オセロ",
-      "ゲーム",
-      "CPU"
-    ],
+    "tags": ["オセロ", "ゲーム", "CPU"],
     "status": "公開中",
     "icon": "⚫"
   },
   {
     "title": "Minecraft収納量計算機",
     "description": "アイテム数から必要なシュルカーやチェストを計算。",
-    "url": "/attsuu.com/tools/minecraft/",
+    "url": "/tools/minecraft/",
     "category": "計算・便利ツール",
-    "tags": [
-      "Minecraft",
-      "マイクラ",
-      "収納",
-      "チェスト"
-    ],
+    "tags": ["Minecraft", "マイクラ", "収納", "チェスト"],
     "status": "公開中",
     "icon": "🧱"
   },
   {
     "title": "鳩プリ解答 データベース (A)",
     "description": "鳩プリの解答のデータベースです。(A問題)",
-    "url": "/attsuu.com/hatopuri-a.pdf/",
+    "url": "/hatopuri-a.pdf",
     "category": "計算・便利ツール",
-    "tags": [
-      "鳩プリ",
-      "ハトプリ",
-      "はとプリ"
-     ],
+    "tags": ["鳩プリ", "ハトプリ", "はとプリ"],
     "status": "公開中",
     "icon": "📝"
   },
   {
     "title": "鳩プリ解答 データベース (B)",
     "description": "鳩プリの解答のデータベースです。(B問題)",
-    "url": "/attsuu.com/hatopuri-b.pdf/",
+    "url": "/hatopuri-b.pdf",
     "category": "計算・便利ツール",
-    "tags": [
-      "鳩プリ",
-      "ハトプリ",
-      "はとプリ"
-     ],
+    "tags": ["鳩プリ", "ハトプリ", "はとプリ"],
     "status": "公開中",
     "icon": "📝"
   }
