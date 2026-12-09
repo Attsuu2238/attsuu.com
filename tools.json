@@ -43,27 +43,27 @@
   {
     "title": "鳩プリ解答 データベース (A)",
     "description": "鳩プリの解答のデータベースです。(A問題)",
-    "url": "/attsuu.com/hatopuri-a.pdf/"
+    "url": "/attsuu.com/hatopuri-a.pdf/",
     "category": "計算・便利ツール",
     "tags": [
       "鳩プリ",
       "ハトプリ",
       "はとプリ"
      ],
-    "status": "公開中"
+    "status": "公開中",
     "icon": "📝"
   },
   {
     "title": "鳩プリ解答 データベース (B)",
     "description": "鳩プリの解答のデータベースです。(B問題)",
-    "url": "/attsuu.com/hatopuri-b.pdf/"
+    "url": "/attsuu.com/hatopuri-b.pdf/",
     "category": "計算・便利ツール",
     "tags": [
       "鳩プリ",
       "ハトプリ",
       "はとプリ"
      ],
-    "status": "公開中"
+    "status": "公開中",
     "icon": "📝"
   }
 ]
