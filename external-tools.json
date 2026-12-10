@@ -2,11 +2,11 @@
 [
   {
     "title": "乗り換え案内(Yahoo!)",
-    "description": "Yahoo!の乗り換え案内です",
+    "description": "Yahoo!の乗り換え案内ですね。",
     "url": "https://transit.yahoo.co.jp/",
-    "category": "画像・変換",
-    "tags": ["QRコード", "画像"],
-    "icon": "🔳"
+    "category": "鉄道・乗り換え案内",
+    "tags": ["乗り換え", "時刻表"],
+    "icon": "🚃"
   },
   {
     "title": "世界時計",
