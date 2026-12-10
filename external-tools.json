@@ -9,11 +9,11 @@
     "icon": "🚃"
   },
   {
-    "title": "世界時計",
-    "description": "世界各地の時刻を確認できるサイト。",
-    "url": "https://example.org",
-    "category": "時間・日付",
-    "tags": ["時計", "時差"],
-    "icon": "🌐"
+    "title": "どこトレ",
+    "description": "JR東の地方路線及びしなの鉄道の列車の位置情報を確認できます。",
+    "url": "https://doko-train.jp/sp/",
+    "category": "位置情報・時刻表",
+    "tags": ["時刻表", "位置情報"],
+    "icon": "🧭"
   }
 ]
