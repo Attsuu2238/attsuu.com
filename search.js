@@ -1,133 +1,196 @@
+// HTML表示用のエスケープ
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  "'": '&#39;'
+}[c]));
 
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
-function safeUrl(url){
-  try{
-    const u=new URL(url,location.href);
-    if(!['http:','https:'].includes(u.protocol))return '#';
-    return esc(url);
-  }catch{
+// URLの安全性チェック
+function safeUrl(url) {
+  try {
+    const u = new URL(url, location.href);
+    if (!['http:', 'https:'].includes(u.protocol)) return '#';
+    return esc(u.href);
+  } catch {
     return '#';
   }
 }
 
+// 検索対象の文字列をまとめる
+function searchableText(x) {
+  return [
+    x.title,
+    x.description,
+    x.category,
+    ...(Array.isArray(x.tags) ? x.tags : [])
+  ].join(' ').toLowerCase();
+}
+
+// =================================
 // 自作ツール
-const cards=document.querySelector('#cards');
-const q=document.querySelector('#q');
-const count=document.querySelector('#count');
-const empty=document.querySelector('#empty');
+// =================================
 
-let data=[],category='すべて';
+const cards = document.querySelector('#cards');
+const q = document.querySelector('#q');
+const count = document.querySelector('#count');
+const empty = document.querySelector('#empty');
 
-function render(){
-  const word=q.value.trim().toLowerCase();
+let data = [];
+let category = 'すべて';
 
-  const found=data.filter(x=>
-    (category==='すべて'||x.category===category)&&
-    (!word||[x.title,x.description,x.category,...(x.tags||[])].join(' ').toLowerCase().includes(word))
+function render() {
+  const word = q.value.trim().toLowerCase();
+
+  const found = data.filter(x =>
+    (category === 'すべて' || x.category === category) &&
+    (!word || searchableText(x).includes(word))
   );
 
-  cards.innerHTML=found.map(x=>`
+  cards.innerHTML = found.map(x => `
     <a class="card" href="${safeUrl(x.url)}">
-      <span class="icon">${esc(x.icon||'✦')}</span>
+      <span class="icon">${esc(x.icon || '✦')}</span>
       <h3>${esc(x.title)}</h3>
       <p>${esc(x.description)}</p>
-      <small>${esc(x.category||'その他')}　↗</small>
+      <small>${esc(x.category || 'その他')}　↗</small>
     </a>
   `).join('');
 
-  count.textContent=`${found.length} 件`;
-  empty.hidden=found.length!==0;
+  count.textContent = `${found.length} 件`;
+  empty.hidden = found.length !== 0;
 }
 
-q.addEventListener('input',render);
+q.addEventListener('input', render);
 
-document.querySelector('#filters').addEventListener('click',e=>{
-  const b=e.target.closest('button[data-cat]');
-  if(!b)return;
+document.querySelector('#filters').addEventListener('click', e => {
+  const b = e.target.closest('button[data-cat]');
+  if (!b) return;
 
-  category=b.dataset.cat;
-  document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('active',x===b));
+  category = b.dataset.cat;
+
+  document.querySelectorAll('#filters button').forEach(x =>
+    x.classList.toggle('active', x === b)
+  );
+
   render();
 });
 
 fetch('./tools.json')
-  .then(r=>{if(!r.ok)throw Error();return r.json()})
-  .then(x=>{data=x;render()})
-  .catch(()=>cards.textContent='tools.jsonを読み込めませんでした。');
+  .then(r => {
+    if (!r.ok) throw Error();
+    return r.json();
+  })
+  .then(items => {
+    data = Array.isArray(items) ? items : [];
+    render();
+  })
+  .catch(() => {
+    cards.textContent = 'tools.jsonを読み込めませんでした。';
+    count.textContent = '';
+    empty.hidden = true;
+  });
 
+
+// =================================
 // 外部ツール
-const externalCards=document.querySelector('#external-cards');
-const externalQ=document.querySelector('#external-q');
-const externalCount=document.querySelector('#external-count');
-const externalEmpty=document.querySelector('#external-empty');
-const externalFilters=document.querySelector('#external-filters');
+// =================================
 
-let externalData=[],externalCategory='すべて';
+const externalCards = document.querySelector('#external-cards');
+const externalQ = document.querySelector('#external-q');
+const externalCount = document.querySelector('#external-count');
+const externalEmpty = document.querySelector('#external-empty');
+const externalFilters = document.querySelector('#external-filters');
 
-function renderExternal(){
-  const word=externalQ.value.trim().toLowerCase();
+let externalData = [];
+let externalCategory = 'すべて';
 
-  const found=externalData.filter(x=>
-    (externalCategory==='すべて'||x.category===externalCategory)&&
-    (!word||[x.title,x.description,x.category,...(x.tags||[])].join(' ').toLowerCase().includes(word))
+function renderExternal() {
+  const word = externalQ.value.trim().toLowerCase();
+
+  const found = externalData.filter(x =>
+    (externalCategory === 'すべて' || (x.category || 'その他') === externalCategory) &&
+    (!word || searchableText(x).includes(word))
   );
 
-  externalCards.innerHTML=found.map(x=>`
-    <a class="card" href="${safeUrl(x.url)}" target="_blank" rel="noopener noreferrer">
-      <span class="icon">${esc(x.icon||'✦')}</span>
+  externalCards.innerHTML = found.map(x => `
+    <a class="card"
+       href="${safeUrl(x.url)}"
+       target="_blank"
+       rel="noopener noreferrer">
+      <span class="icon">${esc(x.icon || '✦')}</span>
       <h3>${esc(x.title)}</h3>
       <p>${esc(x.description)}</p>
-      <small>${esc(x.category||'その他')}　↗</small>
+      <small>${esc(x.category || 'その他')}　↗</small>
     </a>
   `).join('');
 
-  externalCount.textContent=`${found.length} 件`;
-  externalEmpty.hidden=found.length!==0;
+  externalCount.textContent = `${found.length} 件`;
+  externalEmpty.hidden = found.length !== 0;
 }
 
-externalQ.addEventListener('input',renderExternal);
+externalQ.addEventListener('input', renderExternal);
 
-externalFilters.addEventListener('click',e=>{
-  const b=e.target.closest('button[data-cat]');
-  if(!b)return;
+externalFilters.addEventListener('click', e => {
+  const b = e.target.closest('button[data-cat]');
+  if (!b) return;
 
-  externalCategory=b.dataset.cat;
-  externalFilters.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));
+  externalCategory = b.dataset.cat;
+
+  externalFilters.querySelectorAll('button').forEach(x =>
+    x.classList.toggle('active', x === b)
+  );
+
   renderExternal();
 });
 
 fetch('./external-tools.json')
-  .then(r=>{if(!r.ok)throw Error();return r.json()})
-  .then(items=>{
-    externalData=items;
+  .then(r => {
+    if (!r.ok) throw Error();
+    return r.json();
+  })
+  .then(items => {
+    externalData = Array.isArray(items) ? items : [];
 
-    const categories=[...new Set(items.map(x=>x.category||'その他'))];
+    const categories = [
+      ...new Set(externalData.map(x => x.category || 'その他'))
+    ];
 
-    externalFilters.innerHTML=
-      '<button class="active" data-cat="すべて">All</button>'+
-      categories.map(c=>`<button data-cat="${esc(c)}">${esc(c)}</button>`).join('');
+    externalFilters.innerHTML =
+      '<button class="active" data-cat="すべて">All</button>' +
+      categories.map(c =>
+        `<button data-cat="${esc(c)}">${esc(c)}</button>`
+      ).join('');
 
     renderExternal();
   })
-  .catch(()=>{
-    externalCards.textContent='external-tools.jsonを読み込めませんでした。';
+  .catch(() => {
+    externalCards.textContent = 'external-tools.jsonを読み込めませんでした。';
+    externalCount.textContent = '';
+    externalEmpty.hidden = true;
   });
 
+
+// =================================
 // お知らせ
-fetch('./notices.json')
-  .then(r=>{if(!r.ok)throw Error();return r.json()})
-  .then(items=>{
-    document.querySelector('#notices').innerHTML=
-      items.map(x=>`
-        <article class="notice">
-          <time>${esc(x.date)}</time>
-          <h3>${esc(x.title)}</h3>
-          <p>${esc(x.content)}</p>
-        </article>
-      `).join('')||'現在お知らせはありません。';
-  })
-  .catch(()=>{
-    document.querySelector('#notices').textContent='お知らせを読み込めませんでした。';
-  });
+// =================================
 
+const notices = document.querySelector('#notices');
+
+fetch('./notices.json')
+  .then(r => {
+    if (!r.ok) throw Error();
+    return r.json();
+  })
+  .then(items => {
+    notices.innerHTML = items.map(x => `
+      <article class="notice">
+        <time>${esc(x.date)}</time>
+        <h3>${esc(x.title)}</h3>
+        <p>${esc(x.content)}</p>
+      </article>
+    `).join('') || '現在お知らせはありません。';
+  })
+  .catch(() => {
+    notices.textContent = 'お知らせを読み込めませんでした。';
+  });
