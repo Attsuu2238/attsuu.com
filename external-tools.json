@@ -1,1 +1,19 @@
+
 [
+  {
+    "title": "乗り換え案内(Yahoo!)",
+    "description": "Yahoo!の乗り換え案内です",
+    "url": "https://transit.yahoo.co.jp/",
+    "category": "画像・変換",
+    "tags": ["QRコード", "画像"],
+    "icon": "🔳"
+  },
+  {
+    "title": "世界時計",
+    "description": "世界各地の時刻を確認できるサイト。",
+    "url": "https://example.org",
+    "category": "時間・日付",
+    "tags": ["時計", "時差"],
+    "icon": "🌐"
+  }
+]
