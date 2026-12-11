@@ -1,3 +1,4 @@
+
 // HTML表示用のエスケープ
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
   '&': '&amp;',
@@ -27,6 +28,7 @@ function searchableText(x) {
     ...(Array.isArray(x.tags) ? x.tags : [])
   ].join(' ').toLowerCase();
 }
+
 
 // =================================
 // 自作ツール
@@ -168,6 +170,44 @@ fetch('./external-tools.json')
     externalCards.textContent = 'external-tools.jsonを読み込めませんでした。';
     externalCount.textContent = '';
     externalEmpty.hidden = true;
+  });
+
+
+// =================================
+// KAFer NEWS
+// =================================
+
+const kaferNews = document.querySelector('#kafer-news');
+
+fetch('./kafer.json')
+  .then(r => {
+    if (!r.ok) throw Error();
+    return r.json();
+  })
+  .then(item => {
+    if (!item || !item.title) {
+      kaferNews.textContent = '現在、掲載情報はありません。';
+      return;
+    }
+
+    const link = item.url
+      ? `<a class="kafer-link" href="${safeUrl(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.linkText || '関連情報を見る')} ↗</a>`
+      : '';
+
+    kaferNews.innerHTML = `
+      <article class="kafer-card">
+        <div class="kafer-meta">
+          <span class="kafer-category">${esc(item.category || 'お知らせ')}</span>
+          <time>${esc(item.date || '')}</time>
+        </div>
+        <h3>${esc(item.title)}</h3>
+        <p>${esc(item.content || '')}</p>
+        ${link}
+      </article>
+    `;
+  })
+  .catch(() => {
+    kaferNews.textContent = 'KAFer情報を読み込めませんでした。';
   });
 
 
