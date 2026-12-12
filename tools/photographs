@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffaf9">
+  <title>PHOTO BOOK</title>
+  <style>
+    :root {
+      --pink: #FFB1BE;
+      --navy: #2B244D;
+      --paper: #fffaf9;
+      --ink: #332d38;
+      --muted: #89818a;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN",
+        "Yu Gothic", Meiryo, sans-serif;
+    }
+
+    header {
+      padding: 58px 22px 28px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: #b47e8a;
+      font-size: 11px;
+      letter-spacing: .28em;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--navy);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(34px, 8vw, 52px);
+      font-weight: 400;
+      letter-spacing: .08em;
+    }
+
+    .intro {
+      margin: 13px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: .08em;
+    }
+
+    .filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 9px;
+      padding: 10px 16px 34px;
+    }
+
+    .filter {
+      min-width: 48px;
+      padding: 9px 16px;
+      border: 1px solid #e8dce0;
+      border-radius: 30px;
+      color: var(--navy);
+      background: transparent;
+      font: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .filter.active {
+      border-color: var(--pink);
+      background: var(--pink);
+      color: #342638;
+    }
+
+    .gallery {
+      width: min(100% - 34px, 980px);
+      margin: 0 auto 80px;
+      display: grid;
+      grid-template-columns: 1fr;
+      column-gap: 54px;
+      row-gap: 48px;
+      align-items: start;
+    }
+
+    .photo-card {
+      width: 92%;
+      max-width: 470px;
+      margin: 0 auto;
+      cursor: pointer;
+    }
+
+    .photo-card:nth-child(odd) {
+      transform: rotate(-1.5deg);
+      justify-self: start;
+    }
+
+    .photo-card:nth-child(even) {
+      transform: rotate(1.4deg);
+      justify-self: end;
+    }
+
+    .photo-frame {
+      padding: 9px 9px 13px;
+      background: #fff;
+      box-shadow: 0 7px 24px rgba(43, 36, 77, .10);
+    }
+
+    .photo-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 650px;
+      object-fit: contain;
+      background: #f4eef0;
+    }
+
+    .photo-caption {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 4px 0;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: .04em;
+    }
+
+    .photo-title {
+      color: var(--ink);
+      font-size: 12px;
+    }
+
+    .empty, .error {
+      grid-column: 1 / -1;
+      padding: 36px 16px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    footer {
+      padding: 25px 15px 45px;
+      color: #b1a6ad;
+      text-align: center;
+      font-family: Georgia, serif;
+      font-size: 10px;
+      letter-spacing: .2em;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      background: rgba(25, 21, 32, .91);
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox img {
+      display: block;
+      max-width: 100%;
+      max-height: 88vh;
+      object-fit: contain;
+      box-shadow: 0 8px 35px rgba(0,0,0,.25);
+    }
+
+    .close {
+      position: absolute;
+      top: 15px;
+      right: 18px;
+      width: 42px;
+      height: 42px;
+      border: 1px solid rgba(255,255,255,.5);
+      border-radius: 50%;
+      color: white;
+      background: transparent;
+      font-size: 25px;
+      cursor: pointer;
+    }
+
+    @media (min-width: 700px) {
+      header { padding-top: 72px; }
+      .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .photo-card { width: 94%; }
+      .photo-card:nth-child(4n + 2) { margin-top: 38px; }
+      .photo-card:nth-child(4n + 3) { margin-top: -12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="eyebrow">A LITTLE PHOTO COLLECTION</p>
+    <h1>PHOTO BOOK</h1>
+    <p class="intro">日々の小さな記録</p>
+  </header>
+
+  <nav class="filters" aria-label="写真の分類">
+    <button class="filter active" type="button" data-filter="ALL">ALL</button>
+    <button class="filter" type="button" data-filter="1">1</button>
+    <button class="filter" type="button" data-filter="2">2</button>
+    <button class="filter" type="button" data-filter="3">3</button>
+  </nav>
+
+  <main id="gallery" class="gallery" aria-live="polite">
+    <p class="empty">写真を読み込んでいます…</p>
+  </main>
+
+  <footer>PHOTO BOOK</footer>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="写真の拡大表示">
+    <button id="closeLightbox" class="close" type="button" aria-label="閉じる">×</button>
+    <img id="lightboxImage" src="" alt="">
+  </div>
+
+  <script>
+    const gallery = document.getElementById("gallery");
+    const filterButtons = document.querySelectorAll(".filter");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImage = document.getElementById("lightboxImage");
+    const closeLightbox = document.getElementById("closeLightbox");
+
+    let photos = [];
+    let currentFilter = "ALL";
+
+    function showPhotos() {
+      gallery.innerHTML = "";
+
+      const visiblePhotos = photos.filter(photo =>
+        currentFilter === "ALL" || String(photo.category) === currentFilter
+      );
+
+      if (visiblePhotos.length === 0) {
+        const message = document.createElement("p");
+        message.className = "empty";
+        message.textContent = photos.length === 0
+          ? "まだ写真が登録されていません。photos.json に写真を登録してください。"
+          : "この分類の写真はまだありません。";
+        gallery.appendChild(message);
+        return;
+      }
+
+      visiblePhotos.forEach(photo => {
+        const card = document.createElement("article");
+        card.className = "photo-card";
+
+        const frame = document.createElement("div");
+        frame.className = "photo-frame";
+
+        const img = document.createElement("img");
+        img.src = "images/" + photo.file;
+        img.alt = photo.title || "写真";
+        img.loading = "lazy";
+        img.addEventListener("error", () => {
+          img.alt = "画像を読み込めません：" + photo.file;
+          img.style.minHeight = "180px";
+        });
+
+        frame.appendChild(img);
+        card.appendChild(frame);
+
+        const caption = document.createElement("div");
+        caption.className = "photo-caption";
+
+        const title = document.createElement("span");
+        title.className = "photo-title";
+        title.textContent = photo.title || "";
+
+        const category = document.createElement("span");
+        category.textContent = photo.category;
+
+        caption.appendChild(title);
+        caption.appendChild(category);
+        card.appendChild(caption);
+
+        card.addEventListener("click", () => {
+          lightboxImage.src = img.src;
+          lightboxImage.alt = img.alt;
+          lightbox.classList.add("open");
+        });
+
+        gallery.appendChild(card);
+      });
+    }
+
+    filterButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        currentFilter = button.dataset.filter;
+        filterButtons.forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+        showPhotos();
+      });
+    });
+
+    function closeViewer() {
+      lightbox.classList.remove("open");
+      lightboxImage.src = "";
+    }
+
+    closeLightbox.addEventListener("click", closeViewer);
+    lightbox.addEventListener("click", event => {
+      if (event.target === lightbox) closeViewer();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeViewer();
+    });
+
+    fetch("photos.json")
+      .then(response => {
+        if (!response.ok) throw new Error("photos.json を読み込めません");
+        return response.json();
+      })
+      .then(data => {
+        photos = Array.isArray(data) ? data : [];
+        showPhotos();
+      })
+      .catch(() => {
+        gallery.innerHTML = '<p class="error">photos.json を読み込めませんでした。<br>index.html と同じ場所に photos.json があるか確認してください。</p>';
+      });
+  </script>
+</body>
+</html>
