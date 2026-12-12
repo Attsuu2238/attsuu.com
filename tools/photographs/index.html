@@ -262,7 +262,7 @@
         frame.className = "photo-frame";
 
         const img = document.createElement("img");
-        img.src = "images/" + photo.file;
+        img.src = "image/" + photo.file;
         img.alt = photo.title || "写真";
         img.loading = "lazy";
         img.addEventListener("error", () => {
