@@ -1,4 +1,8 @@
 
+// =================================
+// 共通処理
+// =================================
+
 // HTML表示用のエスケープ
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
   '&': '&amp;',
@@ -12,7 +16,11 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
 function safeUrl(url) {
   try {
     const u = new URL(url, location.href);
-    if (!['http:', 'https:'].includes(u.protocol)) return '#';
+
+    if (!['http:', 'https:'].includes(u.protocol)) {
+      return '#';
+    }
+
     return esc(u.href);
   } catch {
     return '#';
@@ -25,30 +33,73 @@ function searchableText(x) {
     x.title,
     x.description,
     x.category,
+    x.content,
     ...(Array.isArray(x.tags) ? x.tags : [])
   ].join(' ').toLowerCase();
 }
+
+// 検索語に一致するか
+function matches(x, word) {
+  return !word || searchableText(x).includes(word);
+}
+
+// JSONを読み込む
+async function loadJson(path) {
+  const response = await fetch(path);
+
+  if (!response.ok) {
+    throw new Error(path + ' の読み込みに失敗しました');
+  }
+
+  return response.json();
+}
+
+
+// =================================
+// HTML要素
+// =================================
+
+const searchInput = document.querySelector('#site-search');
+const clearButton = document.querySelector('#clear-search');
+const searchCount = document.querySelector('#search-count');
+const noResults = document.querySelector('#no-results');
+
+const cards = document.querySelector('#cards');
+const empty = document.querySelector('#empty');
+
+const externalCards = document.querySelector('#external-cards');
+const externalEmpty = document.querySelector('#external-empty');
+
+const pickupContent = document.querySelector('#pickup-content');
+const kaferNews = document.querySelector('#kafer-news');
+const noticesContent = document.querySelector('#notices-content');
+
+const sections = [
+  document.querySelector('#pickup'),
+  document.querySelector('#tools'),
+  document.querySelector('#external-tools'),
+  document.querySelector('#kafer'),
+  document.querySelector('#notices')
+];
+
+
+// =================================
+// データ
+// =================================
+
+let toolsData = [];
+let externalData = [];
+let pickupData = null;
+let kaferData = null;
+let noticesData = [];
 
 
 // =================================
 // 自作ツール
 // =================================
 
-const cards = document.querySelector('#cards');
-const q = document.querySelector('#q');
-const count = document.querySelector('#count');
-const empty = document.querySelector('#empty');
-
-let data = [];
-let category = 'すべて';
-
-function render() {
-  const word = q.value.trim().toLowerCase();
-
-  const found = data.filter(x =>
-    (category === 'すべて' || x.category === category) &&
-    (!word || searchableText(x).includes(word))
-  );
+function renderTools(word) {
+  const found = toolsData.filter(x => matches(x, word));
 
   cards.innerHTML = found.map(x => `
     <a class="card" href="${safeUrl(x.url)}">
@@ -59,61 +110,22 @@ function render() {
     </a>
   `).join('');
 
-  count.textContent = `${found.length} 件`;
+  if (found.length === 0) {
+    cards.innerHTML = '';
+  }
+
   empty.hidden = found.length !== 0;
+
+  return found.length;
 }
-
-q.addEventListener('input', render);
-
-document.querySelector('#filters').addEventListener('click', e => {
-  const b = e.target.closest('button[data-cat]');
-  if (!b) return;
-
-  category = b.dataset.cat;
-
-  document.querySelectorAll('#filters button').forEach(x =>
-    x.classList.toggle('active', x === b)
-  );
-
-  render();
-});
-
-fetch('./tools.json')
-  .then(r => {
-    if (!r.ok) throw Error();
-    return r.json();
-  })
-  .then(items => {
-    data = Array.isArray(items) ? items : [];
-    render();
-  })
-  .catch(() => {
-    cards.textContent = 'tools.jsonを読み込めませんでした。';
-    count.textContent = '';
-    empty.hidden = true;
-  });
 
 
 // =================================
 // 外部ツール
 // =================================
 
-const externalCards = document.querySelector('#external-cards');
-const externalQ = document.querySelector('#external-q');
-const externalCount = document.querySelector('#external-count');
-const externalEmpty = document.querySelector('#external-empty');
-const externalFilters = document.querySelector('#external-filters');
-
-let externalData = [];
-let externalCategory = 'すべて';
-
-function renderExternal() {
-  const word = externalQ.value.trim().toLowerCase();
-
-  const found = externalData.filter(x =>
-    (externalCategory === 'すべて' || (x.category || 'その他') === externalCategory) &&
-    (!word || searchableText(x).includes(word))
-  );
+function renderExternal(word) {
+  const found = externalData.filter(x => matches(x, word));
 
   externalCards.innerHTML = found.map(x => `
     <a class="card"
@@ -127,110 +139,213 @@ function renderExternal() {
     </a>
   `).join('');
 
-  externalCount.textContent = `${found.length} 件`;
+  if (found.length === 0) {
+    externalCards.innerHTML = '';
+  }
+
   externalEmpty.hidden = found.length !== 0;
+
+  return found.length;
 }
 
-externalQ.addEventListener('input', renderExternal);
 
-externalFilters.addEventListener('click', e => {
-  const b = e.target.closest('button[data-cat]');
-  if (!b) return;
+// =================================
+// PICK UP
+// =================================
 
-  externalCategory = b.dataset.cat;
+function renderPickup(word) {
+  if (!pickupData || !pickupData.title || !matches(pickupData, word)) {
+    pickupContent.innerHTML = '';
+    return 0;
+  }
 
-  externalFilters.querySelectorAll('button').forEach(x =>
-    x.classList.toggle('active', x === b)
-  );
+  const link = pickupData.url
+    ? `<a class="pickup-link"
+          href="${safeUrl(pickupData.url)}"
+          target="_blank"
+          rel="noopener noreferrer">
+          ${esc(pickupData.linkText || '詳しく見る')} ↗
+       </a>`
+    : '';
 
-  renderExternal();
-});
+  pickupContent.innerHTML = `
+    <article class="pickup-card">
+      <div class="pickup-meta">
+        <span class="pickup-category">
+          ${esc(pickupData.category || 'おすすめ')}
+        </span>
+        <time>${esc(pickupData.date || '')}</time>
+      </div>
 
-fetch('./external-tools.json')
-  .then(r => {
-    if (!r.ok) throw Error();
-    return r.json();
-  })
-  .then(items => {
-    externalData = Array.isArray(items) ? items : [];
+      <h3>${esc(pickupData.title)}</h3>
+      <p>${esc(pickupData.content || '')}</p>
+      ${link}
+    </article>
+  `;
 
-    const categories = [
-      ...new Set(externalData.map(x => x.category || 'その他'))
-    ];
-
-    externalFilters.innerHTML =
-      '<button class="active" data-cat="すべて">All</button>' +
-      categories.map(c =>
-        `<button data-cat="${esc(c)}">${esc(c)}</button>`
-      ).join('');
-
-    renderExternal();
-  })
-  .catch(() => {
-    externalCards.textContent = 'external-tools.jsonを読み込めませんでした。';
-    externalCount.textContent = '';
-    externalEmpty.hidden = true;
-  });
+  return 1;
+}
 
 
 // =================================
 // KAFer NEWS
 // =================================
 
-const kaferNews = document.querySelector('#kafer-news');
+function renderKafer(word) {
+  if (!kaferData || !kaferData.title || !matches(kaferData, word)) {
+    kaferNews.innerHTML = '';
+    return 0;
+  }
 
-fetch('./kafer.json')
-  .then(r => {
-    if (!r.ok) throw Error();
-    return r.json();
-  })
-  .then(item => {
-    if (!item || !item.title) {
-      kaferNews.textContent = '現在、掲載情報はありません。';
-      return;
-    }
+  const link = kaferData.url
+    ? `<a class="kafer-link"
+          href="${safeUrl(kaferData.url)}"
+          target="_blank"
+          rel="noopener noreferrer">
+          ${esc(kaferData.linkText || '関連情報を見る')} ↗
+       </a>`
+    : '';
 
-    const link = item.url
-      ? `<a class="kafer-link" href="${safeUrl(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.linkText || '関連情報を見る')} ↗</a>`
-      : '';
+  kaferNews.innerHTML = `
+    <article class="kafer-card">
+      <div class="kafer-meta">
+        <span class="kafer-category">
+          ${esc(kaferData.category || 'お知らせ')}
+        </span>
+        <time>${esc(kaferData.date || '')}</time>
+      </div>
 
-    kaferNews.innerHTML = `
-      <article class="kafer-card">
-        <div class="kafer-meta">
-          <span class="kafer-category">${esc(item.category || 'お知らせ')}</span>
-          <time>${esc(item.date || '')}</time>
-        </div>
-        <h3>${esc(item.title)}</h3>
-        <p>${esc(item.content || '')}</p>
-        ${link}
-      </article>
-    `;
-  })
-  .catch(() => {
-    kaferNews.textContent = 'KAFer情報を読み込めませんでした。';
-  });
+      <h3>${esc(kaferData.title)}</h3>
+      <p>${esc(kaferData.content || '')}</p>
+      ${link}
+    </article>
+  `;
+
+  return 1;
+}
 
 
 // =================================
 // お知らせ
 // =================================
 
-const notices = document.querySelector('#notices');
+function renderNotices(word) {
+  const found = noticesData.filter(x => matches(x, word));
 
-fetch('./notices.json')
-  .then(r => {
-    if (!r.ok) throw Error();
-    return r.json();
-  })
-  .then(items => {
-    notices.innerHTML = items.map(x => `
-      <article class="notice">
-        <time>${esc(x.date)}</time>
-        <h3>${esc(x.title)}</h3>
-        <p>${esc(x.content)}</p>
-      </article>
-    `).join('') || '現在お知らせはありません。';
-  })
-  .catch(() => {
-    notices.textContent = 'お知らせを読み込めませんでした。';
+  noticesContent.innerHTML = found.map(x => `
+    <article class="notice">
+      <time>${esc(x.date || '')}</time>
+      <h3>${esc(x.title || '')}</h3>
+      <p>${esc(x.content || '')}</p>
+    </article>
+  `).join('');
+
+  return found.length;
+}
+
+
+// =================================
+// 全体検索
+// =================================
+
+function renderAll() {
+  const word = searchInput.value.trim().toLowerCase();
+
+  const resultCounts = [
+    renderPickup(word),
+    renderTools(word),
+    renderExternal(word),
+    renderKafer(word),
+    renderNotices(word)
+  ];
+
+  const total = resultCounts.reduce((sum, count) => sum + count, 0);
+
+  // 検索結果がないセクションを隠す
+  sections.forEach((section, index) => {
+    section.hidden = word !== '' && resultCounts[index] === 0;
   });
+
+  // 全体の検索件数
+  if (word) {
+    searchCount.textContent = `${total} 件の検索結果`;
+  } else {
+    searchCount.textContent = `全 ${total} 件のコンテンツ`;
+  }
+
+  // 全体で検索結果がない場合
+  noResults.hidden = !word || total !== 0;
+}
+
+
+// =================================
+// 検索欄の操作
+// =================================
+
+searchInput.addEventListener('input', renderAll);
+
+clearButton.addEventListener('click', () => {
+  searchInput.value = '';
+  renderAll();
+  searchInput.focus();
+});
+
+
+// =================================
+// JSON読み込み
+// =================================
+
+async function initialize() {
+  const results = await Promise.allSettled([
+    loadJson('./tools.json'),
+    loadJson('./external-tools.json'),
+    loadJson('./pickup.json'),
+    loadJson('./kafer.json'),
+    loadJson('./notices.json')
+  ]);
+
+  // 自作ツール
+  if (results[0].status === 'fulfilled') {
+    toolsData = Array.isArray(results[0].value)
+      ? results[0].value
+      : [];
+  } else {
+    cards.innerHTML = '<p class="loading">tools.jsonを読み込めませんでした。</p>';
+  }
+
+  // 外部ツール
+  if (results[1].status === 'fulfilled') {
+    externalData = Array.isArray(results[1].value)
+      ? results[1].value
+      : [];
+  } else {
+    externalCards.innerHTML = '<p class="loading">external-tools.jsonを読み込めませんでした。</p>';
+  }
+
+  // PICK UP
+  if (results[2].status === 'fulfilled') {
+    pickupData = results[2].value;
+  } else {
+    pickupContent.innerHTML = '<p class="loading">pickup.jsonを読み込めませんでした。</p>';
+  }
+
+  // KAFer NEWS
+  if (results[3].status === 'fulfilled') {
+    kaferData = results[3].value;
+  } else {
+    kaferNews.innerHTML = '<p class="loading">KAFer情報を読み込めませんでした。</p>';
+  }
+
+  // お知らせ
+  if (results[4].status === 'fulfilled') {
+    noticesData = Array.isArray(results[4].value)
+      ? results[4].value
+      : [];
+  } else {
+    noticesContent.innerHTML = '<p class="loading">お知らせを読み込めませんでした。</p>';
+  }
+
+  renderAll();
+}
+
+initialize();
