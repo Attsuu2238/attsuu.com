@@ -15,5 +15,13 @@
     "category": "位置情報・時刻表",
     "tags": ["時刻表", "位置情報"],
     "icon": "🧭"
+  },
+  {
+    "title": "DeepL",
+    "description": "翻訳サイトです。テキスト以外にもファイルや音声からも訳せます。",
+    "url": "https://doko-train.jp/sp/",
+    "category": "翻訳",
+    "tags": ["Deepl", "翻訳"],
+    "icon": "🔤"
   }
 ]
