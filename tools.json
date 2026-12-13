@@ -52,5 +52,14 @@
     "tags": ["ダイヤ改正", "しなの鉄道", "時刻表"],
     "status": "公開中",
     "icon": "💎"
+  },
+  {
+    "title": "photographs",
+    "description": "写真集、イラスト集です。かふりぬがメインです。",
+    "url": "/attsuu.com/tools/photographs/",
+    "category": "その他",
+    "tags": ["花譜", "莉犬くん", "写真集"],
+    "status": "公開中",
+    "icon": "📷"
   }
 ]
