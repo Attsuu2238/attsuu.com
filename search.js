@@ -89,7 +89,7 @@ const sections = [
 
 let toolsData = [];
 let externalData = [];
-let pickupData = null;
+let pickupData = [];
 let kaferData = null;
 let noticesData = [];
 
@@ -109,10 +109,6 @@ function renderTools(word) {
       <small>${esc(x.category || 'その他')}　↗</small>
     </a>
   `).join('');
-
-  if (found.length === 0) {
-    cards.innerHTML = '';
-  }
 
   empty.hidden = found.length !== 0;
 
@@ -139,10 +135,6 @@ function renderExternal(word) {
     </a>
   `).join('');
 
-  if (found.length === 0) {
-    externalCards.innerHTML = '';
-  }
-
   externalEmpty.hidden = found.length !== 0;
 
   return found.length;
@@ -150,40 +142,41 @@ function renderExternal(word) {
 
 
 // =================================
-// PICK UP
+// PICK UP（複数件対応）
 // =================================
 
 function renderPickup(word) {
-  if (!pickupData || !pickupData.title || !matches(pickupData, word)) {
-    pickupContent.innerHTML = '';
-    return 0;
-  }
+  const found = pickupData.filter(x =>
+    x.title && matches(x, word)
+  );
 
-  const link = pickupData.url
-    ? `<a class="pickup-link"
-          href="${safeUrl(pickupData.url)}"
-          target="_blank"
-          rel="noopener noreferrer">
-          ${esc(pickupData.linkText || '詳しく見る')} ↗
-       </a>`
-    : '';
+  pickupContent.innerHTML = found.map(x => {
+    const link = x.url
+      ? `<a class="pickup-link"
+            href="${safeUrl(x.url)}"
+            target="_blank"
+            rel="noopener noreferrer">
+            ${esc(x.linkText || '詳しく見る')} ↗
+         </a>`
+      : '';
 
-  pickupContent.innerHTML = `
-    <article class="pickup-card">
-      <div class="pickup-meta">
-        <span class="pickup-category">
-          ${esc(pickupData.category || 'おすすめ')}
-        </span>
-        <time>${esc(pickupData.date || '')}</time>
-      </div>
+    return `
+      <article class="pickup-card">
+        <div class="pickup-meta">
+          <span class="pickup-category">
+            ${esc(x.category || 'おすすめ')}
+          </span>
+          <time>${esc(x.date || '')}</time>
+        </div>
 
-      <h3>${esc(pickupData.title)}</h3>
-      <p>${esc(pickupData.content || '')}</p>
-      ${link}
-    </article>
-  `;
+        <h3>${esc(x.title)}</h3>
+        <p>${esc(x.content || '')}</p>
+        ${link}
+      </article>
+    `;
+  }).join('');
 
-  return 1;
+  return found.length;
 }
 
 
@@ -324,7 +317,15 @@ async function initialize() {
 
   // PICK UP
   if (results[2].status === 'fulfilled') {
-    pickupData = results[2].value;
+    const data = results[2].value;
+
+    // 配列形式・従来の単体形式の両方に対応
+    pickupData = Array.isArray(data)
+      ? data
+      : data && typeof data === 'object'
+        ? [data]
+        : [];
+
   } else {
     pickupContent.innerHTML = '<p class="loading">pickup.jsonを読み込めませんでした。</p>';
   }
