@@ -1,1 +1,48 @@
-/
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFB1BE">
+  <title>カレンダー | attsuu.com</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../" aria-label="attsuu.com トップへ"><span class="brand-mark">A.</span><span><strong>attsuu.com</strong><small>CALENDAR</small></span></a>
+    <a class="back-link" href="../">ポータルへ戻る ↗</a>
+  </header>
+  <main class="page">
+    <section class="intro"><div><p class="eyebrow">YOUR DAYS, IN ONE PLACE</p><h1>カレンダー<span>。</span></h1><p class="intro-text">共通の予定も、自分だけの予定も。</p></div><div class="intro-deco" aria-hidden="true">✳</div></section>
+    <section class="calendar-card">
+      <div class="calendar-top"><div class="month-heading"><p class="eyebrow">MONTHLY VIEW</p><h2 id="month-label">----</h2></div>
+        <div class="month-actions"><button class="today-button" id="today-button" type="button">今日</button><button class="arrow-button" id="prev-month" type="button" aria-label="前の月">‹</button><button class="arrow-button" id="next-month" type="button" aria-label="次の月">›</button></div>
+      </div>
+      <div class="legend" aria-label="予定の表示切替">
+        <label class="legend-toggle"><input id="toggle-common" type="checkbox" checked><i class="dot common-dot"></i>共通予定</label>
+        <label class="legend-toggle"><input id="toggle-personal" type="checkbox" checked><i class="dot personal-dot"></i>個人予定</label>
+        <span class="legend-holiday"><i class="dot holiday-dot"></i>祝日</span>
+      </div>
+      <div class="calendar-grid" id="calendar-grid"><div class="weekday">月</div><div class="weekday">火</div><div class="weekday">水</div><div class="weekday">木</div><div class="weekday">金</div><div class="weekday weekend">土</div><div class="weekday sunday">日</div></div>
+      <div class="selected-panel"><div class="selected-heading"><div><p class="eyebrow">SELECTED DATE</p><h3 id="selected-date-label">日付を選択</h3></div><button class="add-button" id="show-form" type="button">＋ 予定を追加</button></div><div id="event-list" class="event-list"><p class="empty-message">日付を選ぶと、その日の予定が表示されます。</p></div></div>
+    </section>
+    <section class="add-panel" id="add-panel" hidden>
+      <div class="form-heading"><div><p class="eyebrow">YOUR PERSONAL EVENT</p><h2 id="form-title">個人の予定を追加</h2></div><button class="close-button" id="close-form" type="button" aria-label="閉じる">×</button></div>
+      <form id="event-form">
+        <input type="hidden" id="editing-id">
+        <label>予定の名前<input id="event-title" name="title" maxlength="50" placeholder="例：友達とお出かけ" required></label>
+        <label>日付<input id="event-date" name="date" type="date" required></label>
+        <label>時刻<input id="event-time" name="time" type="time"></label>
+        <label>カテゴリ<select id="event-category" name="category"><option value="プライベート">プライベート</option><option value="学校">学校</option><option value="お出かけ">お出かけ</option><option value="その他">その他</option></select></label>
+        <div class="form-actions"><button class="cancel-button" id="cancel-form" type="button">キャンセル</button><button class="save-button" id="submit-event" type="submit">予定を保存</button></div>
+      </form>
+      <p class="storage-note">※ 個人の予定は、この端末・このブラウザ内だけに保存されます。</p>
+    </section>
+    <footer class="site-footer">Made for curious days. <span>♡</span></footer>
+  </main>
+  <script src="./calendar.js"></script>
+</body>
+</html>
