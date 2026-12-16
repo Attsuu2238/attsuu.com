@@ -1,8 +1,14 @@
 [
   {
-    "startDate": "2026-12-20",
-    "endDate": "2026-12-23",
-    "title": "旅行",
-    "category": "お出かけ"
+    "startDate": "2026-12-26",
+    "endDate": "2027-1-4",
+    "title": "冬休み",
+    "category": "学校行事"
+  },
+  {
+    "startDate": "2026-2-9",
+    "endDate": "2027-2-10",
+    "title": "後期考査",
+    "category": "学校行事"
   }
 ]
