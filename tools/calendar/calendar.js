@@ -223,7 +223,7 @@ function renderCalendar() {
   monthLabel.textContent = `${year}年 ${month + 1}月`;
 
   const first = new Date(year, month, 1);
-  const offset = (first.getDay() + 6) % 7;
+  const offset = first.getDay();
   const start = new Date(year, month, 1 - offset);
 
   const weekdays = [...grid.querySelectorAll(".weekday")];
