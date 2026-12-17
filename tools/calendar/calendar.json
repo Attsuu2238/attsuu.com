@@ -6,9 +6,27 @@
     "category": "学校行事"
   },
   {
-    "startDate": "2027-2-9",
+    "startDate": "2027-02-09",
     "endDate": "2027-02-10",
     "title": "後期考査",
     "category": "学校行事"
-  }
+  },
+  {
+    "startDate": "202702-22",
+    "endDate": "2027-02-22",
+    "title": "特変授業(〜3月)",
+    "category": "学校行事"
+  },
+  {
+    "startDate": "2027-03-04",
+    "endDate": "2027-03-15",
+    "title": "海外語学研修",
+    "category": "学校行事"
+  },
+  {
+    "startDate": "2026-03-19",
+    "endDate": "2027-03-19",
+    "title": "卒業式",
+    "category": "学校行事"
+  },
 ]
