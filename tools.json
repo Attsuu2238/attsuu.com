@@ -30,7 +30,7 @@
     "title": "鳩プリ解答 データベース (A)",
     "description": "鳩プリの解答のデータベースです。(A問題)",
     "url": "/attsuu.com/hatopuri-a.pdf",
-    "category": "計算・便利ツール",
+    "category": "pdf",
     "tags": ["鳩プリ", "ハトプリ", "はとプリ"],
     "status": "公開中",
     "icon": "📝"
@@ -39,7 +39,7 @@
     "title": "鳩プリ解答 データベース (B)",
     "description": "鳩プリの解答のデータベースです。(B問題)",
     "url": "/attsuu.com/hatopuri-b.pdf",
-    "category": "計算・便利ツール",
+    "category": "pdf",
     "tags": ["鳩プリ", "ハトプリ", "はとプリ"],
     "status": "公開中",
     "icon": "📝"
@@ -48,7 +48,7 @@
     "title": "しなの鉄道 ダイヤ改正 推定版 2027/3/13",
     "description": "公式のプレスリリースを元に作って推定版です。",
     "url": "/attsuu.com/tools/sr.tt.2027.3.13.pdf",
-    "category": "計算・便利ツール",
+    "category": "pdf",
     "tags": ["ダイヤ改正", "しなの鉄道", "時刻表"],
     "status": "公開中",
     "icon": "💎"
