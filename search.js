@@ -142,15 +142,23 @@ function renderExternal(word) {
 
 
 // =================================
-// PICK UP（複数件対応）
+// EPISODE（最新3件表示）
 // =================================
 
 function renderPickup(word) {
-  const found = pickupData.filter(x =>
+  // 日付の新しい順に並べる
+  const sorted = [...pickupData].sort((a, b) =>
+    String(b.date || "").localeCompare(String(a.date || ""))
+  );
+
+  // 検索時は全件、通常時は最新3件
+  const found = sorted.filter(x =>
     x.title && matches(x, word)
   );
 
-  pickupContent.innerHTML = found.map(x => {
+  const display = word ? found : found.slice(0, 3);
+
+  pickupContent.innerHTML = display.map(x => {
     const link = x.url
       ? `<a class="pickup-link"
             href="${safeUrl(x.url)}"
@@ -164,7 +172,7 @@ function renderPickup(word) {
       <article class="pickup-card">
         <div class="pickup-meta">
           <span class="pickup-category">
-            ${esc(x.category || 'おすすめ')}
+            ${esc(x.category || 'エピソード')}
           </span>
           <time>${esc(x.date || '')}</time>
         </div>
@@ -178,7 +186,6 @@ function renderPickup(word) {
 
   return found.length;
 }
-
 
 // =================================
 // KAFer NEWS
