@@ -738,3 +738,26 @@ footer span {
     font-size: 33px;
   }
 }
+
+/* エピソード一覧へのリンク */
+
+.episode-more {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.episode-more a {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 30px;
+  background: #FFF2C7;
+  color: #2B244D;
+  font-size: 13px;
+  font-weight: 700;
+  transition: 0.2s;
+}
+
+.episode-more a:hover {
+  background: #FFB1BE;
+  transform: translateY(-2px);
+}
