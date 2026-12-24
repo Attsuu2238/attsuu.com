@@ -55,7 +55,9 @@ button{cursor:pointer}
 .choice.selected{border:2px solid var(--orange);background:var(--soft);padding:12px}
 .answer-input{width:100%;border:1px solid #dcd6e2;border-radius:12px;padding:14px;font-size:18px;outline:none}
 .answer-input:focus{border-color:var(--orange);box-shadow:0 0 0 3px #da645222}
-.feedback{border-radius:12px;padding:13px;margin-top:14px;font-size:14px;line-height:1.7}.answer-example{margin-top:8px;padding-top:8px;border-top:1px solid currentColor;line-height:1.8}.answer-word{font-weight:900;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.feedback{border-radius:12px;padding:13px;margin-top:14px;font-size:14px;line-height:1.7}
+.answer-example{margin-top:8px;padding-top:8px;border-top:1px solid currentColor;line-height:1.8}
+.answer-word{font-weight:900;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
 .good{background:#effbea;color:#285d22}
 .bad{background:#fff0ed;color:#8b3428}
 .next{margin-top:15px}
@@ -314,6 +316,7 @@ function getPool(){
   );
 }
 
+/* 例文の中にある対象単語の形を検索 */
 function getSentenceMatch(w){
   const s=String(w.example||'');
   const forms={
@@ -330,47 +333,77 @@ function getSentenceMatch(w){
     planned:'plan',preferred:'prefer',referred:'refer',applied:'apply',
     replied:'reply',studies:'study',tries:'try',carries:'carry'
   };
+
   const formsFound=[];
   for(const [form,lemma] of Object.entries(forms)){
     if(lemma===w.word) formsFound.push(form);
   }
-  const candidates=[w.word,w.word+'s',w.word+'es',w.word+'ed',w.word+'d',w.word+'ing',...formsFound];
+
+  const candidates=[
+    w.word,
+    w.word+'s',
+    w.word+'es',
+    w.word+'ed',
+    w.word+'d',
+    w.word+'ing',
+    ...formsFound
+  ];
+
   for(const f of [...new Set(candidates)].sort((a,b)=>b.length-a.length)){
-    const re=new RegExp('\\b'+f.replace(/[.*+?^${}()|[\\]\\\\]/g,'\\\\$&')+'\\b','i');
+    const re=new RegExp('\\b'+f.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i');
     const match=re.exec(s);
     if(match) return {text:match[0],index:match.index};
   }
+
   return null;
+}
+
+/* 例文に実際に登場する形を正解として取得 */
+function getAnswerWord(w){
+  const match=getSentenceMatch(w);
+  return match ? match.text : w.word;
 }
 
 function makeSentence(w){
   const s=String(w.example||'');
   const match=getSentenceMatch(w);
+
   if(!match) return s+'  (＿＿＿＿)';
+
   return s.slice(0,match.index)+'＿＿＿＿'+s.slice(match.index+match.text.length);
 }
 
 function formatAnswerSentence(w){
   const s=String(w.example||'');
-  const match=getSentenceMatch(w);
+  const match=getSentenceMatch({
+    ...w,
+    word:w.lemma||w.word
+  });
+
   if(!match) return esc(s);
+
   return esc(s.slice(0,match.index))+
     '<strong class="answer-word">'+esc(match.text)+'</strong>'+
     esc(s.slice(match.index+match.text.length));
 }
+
 function startQuiz(){
   const pool=shuffle(getPool());
+
   if(!pool.length){
     alert('出題範囲を選択してください。');
     return;
   }
+
   if(mode==='exam'&&pool.length<15){
     alert('本番形式は15語以上の範囲を選択してください。');
     return;
   }
+
   quiz=mode==='exam'
     ?pool.slice(0,15).map((w,i)=>({...w,type:i<5?'choice':'written'}))
     :pool.map(w=>({...w,type:'written'}));
+
   index=0;
   answers=[];
   show('quiz');
@@ -380,13 +413,17 @@ function startQuiz(){
 }
 
 function show(id){
-  ['home','quiz','result'].forEach(x=>$(x).classList.toggle('hidden',x!==id));
+  ['home','quiz','result'].forEach(x=>
+    $(x).classList.toggle('hidden',x!==id)
+  );
 }
 
 function renderQuestion(){
   chosen=null;
   answered=false;
+
   const q=quiz[index];
+
   $('counter').textContent=`${index+1} / ${quiz.length}`;
   $('bar').style.width=(index/quiz.length*100)+'%';
   $('question-type').textContent=q.type==='choice'?'選択問題':'記述問題';
@@ -402,17 +439,30 @@ function renderQuestion(){
   $('answer').value='';
 
   if(q.type==='choice'){
-    const opts=shuffle([q,...shuffle(WORDS.filter(w=>w.id!==q.id)).slice(0,3)]);
+    const opts=shuffle([
+      q,
+      ...shuffle(WORDS.filter(w=>w.id!==q.id)).slice(0,3)
+    ]);
+
     $('choice-area').innerHTML='';
+
     opts.forEach(w=>{
       const b=document.createElement('button');
       b.className='choice';
-      b.textContent=w.word;
+
+      /* 選択肢も例文中の形に統一 */
+      b.textContent=getAnswerWord(w);
+
       b.onclick=()=>{
         if(answered) return;
-        chosen=w.word;
-        document.querySelectorAll('.choice').forEach(x=>x.classList.toggle('selected',x===b));
+
+        chosen=getAnswerWord(w);
+
+        document.querySelectorAll('.choice').forEach(x=>
+          x.classList.toggle('selected',x===b)
+        );
       };
+
       $('choice-area').append(b);
     });
   }
@@ -420,9 +470,15 @@ function renderQuestion(){
 
 function submitAnswer(){
   if(answered) return;
+
   const q=quiz[index];
-  const val=q.type==='choice'? (chosen||'') : $('answer').value.trim();
-  const correct=val.toLowerCase()===q.word.toLowerCase();
+  const val=q.type==='choice'
+    ?(chosen||'')
+    :$('answer').value.trim();
+
+  /* 正誤判定も例文中の形で行う */
+  const answerWord=getAnswerWord(q);
+  const correct=val.toLowerCase()===answerWord.toLowerCase();
 
   if(correct) wrongIds.delete(q.id);
   else wrongIds.add(q.id);
@@ -432,7 +488,8 @@ function submitAnswer(){
 
   answers.push({
     id:q.id,
-    word:q.word,
+    word:answerWord,
+    lemma:q.word,
     meaning:q.meaning,
     translation:q.translation,
     example:q.example,
@@ -441,13 +498,17 @@ function submitAnswer(){
   });
 
   answered=true;
+
   $('feedback').className='feedback '+(correct?'good':'bad');
+
   $('feedback').innerHTML=
-    `${correct?'正解！':`不正解。正解は「${esc(q.word)}」です。`}`+
+    `${correct?'正解！':`不正解。正解は「${esc(answerWord)}」です。`}`+
     `<div class="answer-example">例文（出典）：${formatAnswerSentence(q)}</div>`;
+
   $('submit').classList.add('hidden');
   $('next').classList.remove('hidden');
   $('next').textContent=index===quiz.length-1?'結果を見る':'次の問題へ';
+
   saveSession();
 }
 
@@ -463,10 +524,19 @@ function nextQuestion(){
 
 function finish(){
   show('result');
+
   const correct=answers.filter(a=>a.correct).length;
+
   $('score').textContent=`${correct} / ${quiz.length}`;
   $('rate').textContent=`正答率 ${Math.round(correct/quiz.length*100)}%`;
-  $('result-caption').textContent=mode==='exam'?'本番形式の結果です。':mode==='retry'?'間違えた問題の再挑戦結果です。':'選択範囲の演習が完了しました。';
+
+  $('result-caption').textContent=
+    mode==='exam'
+      ?'本番形式の結果です。'
+      :mode==='retry'
+        ?'間違えた問題の再挑戦結果です。'
+        :'選択範囲の演習が完了しました。';
+
   $('results-list').innerHTML=answers.map((a,i)=>`
     <div class="resultrow">
       <b>Q${i+1}. ${esc(a.meaning)}</b>
@@ -477,12 +547,14 @@ function finish(){
   `).join('');
 
   const h=JSON.parse(localStorage.getItem(KEY)||'[]');
+
   h.push({
     date:new Date().toISOString(),
     correct,
     total:quiz.length,
     words:answers.filter(a=>a.correct).map(a=>a.id)
   });
+
   localStorage.setItem(KEY,JSON.stringify(h.slice(-100)));
   localStorage.removeItem(SESSION);
   loadHistory();
@@ -490,12 +562,16 @@ function finish(){
 
 function retryWrong(){
   const wrong=answers.filter(a=>!a.correct);
+
   if(!wrong.length){
     alert('間違えた問題はありません！');
     return;
   }
-  quiz=shuffle(wrong.map(a=>WORDS.find(w=>w.id===a.id)).filter(Boolean))
-    .map(w=>({...w,type:'written'}));
+
+  quiz=shuffle(
+    wrong.map(a=>WORDS.find(w=>w.id===a.id)).filter(Boolean)
+  ).map(w=>({...w,type:'written'}));
+
   index=0;
   answers=[];
   mode='retry';
@@ -517,6 +593,7 @@ function loadHistory(){
   const n=h.reduce((s,x)=>s+x.total,0);
   const c=h.reduce((s,x)=>s+x.correct,0);
   const ids=new Set(h.flatMap(x=>x.words||[]));
+
   $('history-tests').textContent=h.length+'回';
   $('history-rate').textContent=n?Math.round(c/n*100)+'%':'—';
   $('history-words').textContent=ids.size+'語';
@@ -524,13 +601,22 @@ function loadHistory(){
 
 function saveSession(){
   localStorage.setItem(SESSION,JSON.stringify({
-    mode,quiz,index,answers,selected:[...selected],answered
+    mode,
+    quiz,
+    index,
+    answers,
+    selected:[...selected],
+    answered
   }));
 }
 
 function esc(s){
   return String(s??'').replace(/[&<>"']/g,c=>({
-    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
   }[c]));
 }
 
