@@ -1,57 +1,4 @@
-
-<!doctype html>
-<html lang="ja">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#FFB1BE">
-  <title>エピソード | attsuu.com</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="./style.css">
-</head>
-<body>
-
-  <header class="site-header">
-    <a class="brand" href="/attsuu.com/">
-      <span class="brand-mark">A.</span>
-      <span>
-        <strong>attsuu.com</strong>
-        <small>EPISODE</small>
-      </span>
-    </a>
-
-    <a class="back-link" href="/attsuu.com/">ポータルへ戻る ↗</a>
-  </header>
-
-  <main class="page">
-
-    <section class="intro">
-      <div>
-        <p class="eyebrow">EPISODE BY Attsuu.</p>
-        <h1>エピソード</h1>
-        <p class="intro-text">
-          くだらないエピソード集ですね
-        </p>
-      </div>
-    </section>
-
-    <section class="episode-section">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">ALL EPISODES</p>
-          <h2>エピソード一覧</h2>
-        </div>
-        <span id="episode-count" class="count">読み込み中</span>
-      </div>
-
-      <div id="episode-list" class="episode-list">
-        <p class="message">エピソードを読み込んでいます...</p>
-      </div>
-    </section>
+</section>
 
     <footer class="site-footer">
       Made for curious days.
@@ -107,24 +54,4 @@
               <span class="category">${escapeHTML(item.category || "その他")}</span>
             </div>
             <h3>${escapeHTML(item.title || "タイトルなし")}</h3>
-            <p class="episode-content">${escapeHTML(item.content || "")}</p>
-          </article>
-        `).join("");
-
-      } catch (error) {
-        console.error(error);
-        count.textContent = "";
-        list.innerHTML = `
-          <p class="message error">
-            エピソードを読み込めませんでした。<br>
-            pickup.jsonを確認してください。
-          </p>
-        `;
-      }
-    }
-
-    loadEpisodes();
-  </script>
-
-</body>
-</html>
+            <p class="episode-co
