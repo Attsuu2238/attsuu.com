@@ -141,8 +141,9 @@ function renderExternal(word) {
 }
 
 
+
 // =================================
-// EPISODE（最新3件表示）
+// EPISODE（最新3件・見出しのみ）
 // =================================
 
 function renderPickup(word) {
@@ -159,17 +160,14 @@ function renderPickup(word) {
   const display = word ? found : found.slice(0, 3);
 
   pickupContent.innerHTML = display.map(x => {
-    const link = x.url
-      ? `<a class="pickup-link"
-            href="${safeUrl(x.url)}"
-            target="_blank"
-            rel="noopener noreferrer">
-            ${esc(x.linkText || '詳しく見る')} ↗
-         </a>`
-      : '';
+    // 一覧ページで使う記事ID
+    const index = sorted.indexOf(x);
+    const episodeId = `episode-${index}`;
 
     return `
-      <article class="pickup-card">
+      <a class="pickup-card episode-heading"
+         href="./episodes/#${episodeId}">
+
         <div class="pickup-meta">
           <span class="pickup-category">
             ${esc(x.category || 'エピソード')}
@@ -178,9 +176,9 @@ function renderPickup(word) {
         </div>
 
         <h3>${esc(x.title)}</h3>
-        <p>${esc(x.content || '')}</p>
-        ${link}
-      </article>
+        <span class="episode-arrow">続きを読む ↗</span>
+
+      </a>
     `;
   }).join('');
 
