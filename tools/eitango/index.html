@@ -55,7 +55,7 @@ button{cursor:pointer}
 .choice.selected{border:2px solid var(--orange);background:var(--soft);padding:12px}
 .answer-input{width:100%;border:1px solid #dcd6e2;border-radius:12px;padding:14px;font-size:18px;outline:none}
 .answer-input:focus{border-color:var(--orange);box-shadow:0 0 0 3px #da645222}
-.feedback{border-radius:12px;padding:13px;margin-top:14px;font-size:14px;line-height:1.7}
+.feedback{border-radius:12px;padding:13px;margin-top:14px;font-size:14px;line-height:1.7}.answer-example{margin-top:8px;padding-top:8px;border-top:1px solid currentColor;line-height:1.8}.answer-word{font-weight:900;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
 .good{background:#effbea;color:#285d22}
 .bad{background:#fff0ed;color:#8b3428}
 .next{margin-top:15px}
@@ -297,7 +297,7 @@ function restoreSession(){
       const a=answers[answers.length-1];
       answered=true;
       $('feedback').className='feedback '+(a.correct?'good':'bad');
-      $('feedback').textContent=a.correct?'正解！':`不正解。正解は「${a.word}」です。`;
+      $('feedback').innerHTML=`${a.correct?'正解！':`不正解。正解は「${esc(a.word)}」です。`}`+`<div class="answer-example">例文（出典）：${formatAnswerSentence(a)}</div>`;
       $('submit').classList.add('hidden');
       $('next').classList.remove('hidden');
       $('next').textContent=index===quiz.length-1?'結果を見る':'次の問題へ';
@@ -314,8 +314,8 @@ function getPool(){
   );
 }
 
-function makeSentence(w){
-  const s=w.example;
+function getSentenceMatch(w){
+  const s=String(w.example||'');
   const forms={
     paid:'pay',left:'leave',spent:'spend',done:'do',made:'make',bought:'buy',
     brought:'bring',thought:'think',taught:'teach',caught:'catch',felt:'feel',
@@ -336,12 +336,28 @@ function makeSentence(w){
   }
   const candidates=[w.word,w.word+'s',w.word+'es',w.word+'ed',w.word+'d',w.word+'ing',...formsFound];
   for(const f of [...new Set(candidates)].sort((a,b)=>b.length-a.length)){
-    const re=new RegExp('\\b'+f.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i');
-    if(re.test(s)) return s.replace(re,'＿＿＿＿');
+    const re=new RegExp('\\b'+f.replace(/[.*+?^${}()|[\\]\\\\]/g,'\\\\$&')+'\\b','i');
+    const match=re.exec(s);
+    if(match) return {text:match[0],index:match.index};
   }
-  return s+'  (＿＿＿＿)';
+  return null;
 }
 
+function makeSentence(w){
+  const s=String(w.example||'');
+  const match=getSentenceMatch(w);
+  if(!match) return s+'  (＿＿＿＿)';
+  return s.slice(0,match.index)+'＿＿＿＿'+s.slice(match.index+match.text.length);
+}
+
+function formatAnswerSentence(w){
+  const s=String(w.example||'');
+  const match=getSentenceMatch(w);
+  if(!match) return esc(s);
+  return esc(s.slice(0,match.index))+
+    '<strong class="answer-word">'+esc(match.text)+'</strong>'+
+    esc(s.slice(match.index+match.text.length));
+}
 function startQuiz(){
   const pool=shuffle(getPool());
   if(!pool.length){
@@ -426,7 +442,9 @@ function submitAnswer(){
 
   answered=true;
   $('feedback').className='feedback '+(correct?'good':'bad');
-  $('feedback').textContent=correct?'正解！':`不正解。正解は「${q.word}」です。`;
+  $('feedback').innerHTML=
+    `${correct?'正解！':`不正解。正解は「${esc(q.word)}」です。`}`+
+    `<div class="answer-example">例文（出典）：${formatAnswerSentence(q)}</div>`;
   $('submit').classList.add('hidden');
   $('next').classList.remove('hidden');
   $('next').textContent=index===quiz.length-1?'結果を見る':'次の問題へ';
@@ -454,7 +472,7 @@ function finish(){
       <b>Q${i+1}. ${esc(a.meaning)}</b>
       <span class="${a.correct?'':'wrong'}">${a.correct?'○ 正解':'× 不正解'}</span>
       <div class="subtle">あなたの回答：${a.user?esc(a.user):'（空欄）'} ／ 正解：<b>${esc(a.word)}</b></div>
-      <div class="subtle">${esc(a.example)}</div>
+      <div class="subtle">例文（出典）：${formatAnswerSentence(a)}</div>
     </div>
   `).join('');
 
