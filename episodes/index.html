@@ -1,57 +1,89 @@
-</section>
+<script>
+  const list = document.querySelector("#episode-list");
+  const count = document.querySelector("#episode-count");
 
-    <footer class="site-footer">
-      Made for curious days.
-    </footer>
+  function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[char]);
+  }
 
-  </main>
+  async function loadEpisodes() {
+    try {
+      const response = await fetch("../pickup.json", {
+        cache: "no-store"
+      });
 
-  <script>
-    const list = document.querySelector("#episode-list");
-    const count = document.querySelector("#episode-count");
+      if (!response.ok) {
+        throw new Error("pickup.json could not be loaded");
+      }
 
-    function escapeHTML(value) {
-      return String(value ?? "").replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-      })[char]);
+      const data = await response.json();
+
+      if (!Array.isArray(data)) {
+        throw new Error("JSONの形式が正しくありません");
+      }
+
+      data.sort((a, b) =>
+        String(b.date || "").localeCompare(String(a.date || ""))
+      );
+
+      count.textContent = `${data.length}件`;
+
+      if (data.length === 0) {
+        list.innerHTML = '<p class="message">エピソードはまだありません。</p>';
+        return;
+      }
+
+      list.innerHTML = data.map((item, index) => {
+        const id = `episode-${index}`;
+
+        return `
+          <details class="episode-card" id="${id}">
+            <summary>
+              <div class="episode-meta">
+                <time>${escapeHTML(item.date || "")}</time>
+                <span class="category">${escapeHTML(item.category || "その他")}</span>
+              </div>
+              <h3>${escapeHTML(item.title || "タイトルなし")}</h3>
+            </summary>
+            <p class="episode-content">${escapeHTML(item.content || "")}</p>
+          </details>
+        `;
+      }).join("");
+
+      const target = location.hash.slice(1);
+
+      if (target) {
+        const article = document.getElementById(target);
+
+        if (article) {
+          article.open = true;
+          article.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+          });
+        }
+      }
+
+    } catch (error) {
+      console.error(error);
+      count.textContent = "";
+      list.innerHTML = `
+        <p class="message error">
+          エピソードを読み込めませんでした。<br>
+          pickup.jsonを確認してください。
+        </p>
+      `;
     }
+  }
 
-    async function loadEpisodes() {
-      try {
-        const response = await fetch("../pickup.json", {
-          cache: "no-store"
-        });
+  loadEpisodes();
+</script>
 
-        if (!response.ok) {
-          throw new Error("pickup.json could not be loaded");
-        }
-
-        const data = await response.json();
-
-        if (!Array.isArray(data)) {
-          throw new Error("JSONの形式が正しくありません");
-        }
-
-        data.sort((a, b) =>
-          String(b.date || "").localeCompare(String(a.date || ""))
-        );
-
-        count.textContent = `${data.length}件`;
-
-        if (data.length === 0) {
-          list.innerHTML = '<p class="message">エピソードはまだありません。</p>';
-          return;
-        }
-
-        list.innerHTML = data.map(item => `
-          <article class="episode-card">
-            <div class="episode-meta">
-              <time>${escapeHTML(item.date || "")}</time>
-              <span class="category">${escapeHTML(item.category || "その他")}</span>
-            </div>
-            <h3>${escapeHTML(item.title || "タイトルなし")}</h3>
-            <p class="episode-co
+</body>
+</html>
