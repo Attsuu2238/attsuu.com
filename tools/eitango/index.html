@@ -15,7 +15,31 @@
 <script>
 let WORDS=[];let mode='exam',selected=new Set(),quiz=[],index=0,answers=[],chosen=null,answered=false;const KEY='attsuu-english400-history-v1',SESSION='attsuu-english400-session-v1';
 const $=id=>document.getElementById(id);const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
-async function init(){try{const r=await fetch('./data/words.json');WORDS=await r.json()}catch(e){alert('単語データを読み込めませんでした。GitHubに data/words.json があるか確認してください。');return}for(let i=0;i<8;i++){const s=i*50+1,e=s+49;const el=document.createElement('button');el.className='range';el.innerHTML=`<label><input type="checkbox" value="${i}" style="display:none"><span>第${i+1}範囲</span><small>${s}〜${e}番</small></label>`;el.onclick=()=>{selected.has(i)?selected.delete(i):selected.add(i);el.classList.toggle('active',selected.has(i));$('selected-count').textContent=selected.size*50+'語';$('start').disabled=!selected.size};$('ranges').append(el)}document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll('.mode').forEach(x=>x.classList.toggle('active',x===b))});$('start').onclick=startQuiz;$('submit').onclick=submitAnswer;$('next').onclick=nextQuestion;$('homebtn').onclick=goHome;$('retry').onclick=retryWrong;loadHistory();restoreSession();}
+async function init(){try{const r=await fetch('./data/words.json');WORDS=await r.json()}catch(e){alert('単語データを読み込めませんでした。GitHubに data/words.json があるか確認してください。');return}for(let i=0;i<8;i++){
+  const s=i*50+1,e=s+49;
+  const el=document.createElement('button');
+
+  el.type='button';
+  el.className='range';
+  el.innerHTML=`
+    <span>第${i+1}範囲</span>
+    <small>${s}〜${e}番</small>
+  `;
+
+  el.onclick=()=>{
+    if(selected.has(i)){
+      selected.delete(i);
+    }else{
+      selected.add(i);
+    }
+
+    el.classList.toggle('active',selected.has(i));
+    $('selected-count').textContent=selected.size*50+'語';
+    $('start').disabled=!selected.size;
+  };
+
+  $('ranges').append(el);
+}document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll('.mode').forEach(x=>x.classList.toggle('active',x===b))});$('start').onclick=startQuiz;$('submit').onclick=submitAnswer;$('next').onclick=nextQuestion;$('homebtn').onclick=goHome;$('retry').onclick=retryWrong;loadHistory();restoreSession();}
 function restoreSession(){const raw=localStorage.getItem(SESSION);if(!raw)return;try{const s=JSON.parse(raw);if(!Array.isArray(s.quiz)||!s.quiz.length)return;mode=s.mode||'exam';quiz=s.quiz;index=Math.min(s.index||0,quiz.length-1);answers=s.answers||[];selected=new Set(s.selected||[]);document.querySelectorAll('.range').forEach((el,i)=>el.classList.toggle('active',selected.has(i)));$('selected-count').textContent=selected.size*50+'語';$('start').disabled=!selected.size;show('quiz');$('mode-label').textContent=mode==='exam'?'本番形式・15問':mode==='all'?'全問演習・'+quiz.length+'問':'間違えた問題の再挑戦';renderQuestion();if(s.answered&&answers.length){const a=answers[answers.length-1];answered=true;$('feedback').className='feedback '+(a.correct?'good':'bad');$('feedback').textContent=a.correct?'正解！':`不正解。正解は「${a.word}」です。`;$('submit').classList.add('hidden');$('next').classList.remove('hidden');$('next').textContent=index===quiz.length-1?'結果を見る':'次の問題へ';}}catch(e){localStorage.removeItem(SESSION)}}
 function getPool(){return WORDS.filter(w=>selected.has(Math.floor((w.id-1)/50)))}
 function makeSentence(w){let s=w.example;const forms={paid:'pay',left:'leave',spent:'spend',done:'do',made:'make',bought:'buy',brought:'bring',thought:'think',taught:'teach',caught:'catch',felt:'feel',kept:'keep',slept:'sleep',lost:'lose',won:'win',wrote:'write',written:'write',known:'know',knew:'know',found:'find',held:'hold',told:'tell',sold:'sell',sent:'send',built:'build',heard:'hear',read:'read',said:'say',met:'meet',became:'become',began:'begin',shown:'show',shown:'show',grew:'grow',grew:'grow',drew:'draw',flew:'fly',rose:'rise',ran:'run',ate:'eat',drank:'drink',sang:'sing',swam:'swim',chosen:'choose',spoke:'speak',taken:'take',gave:'give',gone:'go',went:'go',was:'be',were:'be',is:'be',are:'be',has:'have',had:'have',does:'do',did:'do',studied:'study',tried:'try',carried:'carry',worried:'worry',stopped:'stop',planned:'plan',preferred:'prefer',referred:'refer',applied:'apply',replied:'reply',studies:'study',tries:'try',carries:'carry'};const formsFound=[];for(const [form,lemma] of Object.entries(forms))if(lemma===w.word)formsFound.push(form);const candidates=[w.word,w.word+'s',w.word+'es',w.word+'ed',w.word+'d',w.word+'ing',...formsFound];for(const f of [...new Set(candidates)].sort((a,b)=>b.length-a.length)){const re=new RegExp('\\b'+f.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i');if(re.test(s))return s.replace(re,'＿＿＿＿')}return s+'  (＿＿＿＿)'}
