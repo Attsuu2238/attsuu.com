@@ -27,6 +27,15 @@
     "icon": "🗓️"
   },
   {
+    "title": "英単語対策",
+    "description": "年明けからの英語のチェックテストの対策に使える実践問題集です。うまいこと活用してください。",
+    "url": "/attsuu.com/tools/eitango/",
+    "category": "勉強",
+    "tags": ["英単語", "小テスト", "英単語 小テスト"],
+    "status": "公開中",
+    "icon": "A⃰"
+  },
+  {
     "title": "photographs",
     "description": "写真集、イラスト集です。かふりぬがメインです。",
     "url": "/attsuu.com/tools/photographs/",
