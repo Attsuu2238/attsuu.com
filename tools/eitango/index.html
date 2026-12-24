@@ -1,58 +1,522 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#FFB1BE"><title>英単語400 対策 | attsuu.com</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#FFB1BE">
+<title>英単語400 対策 | attsuu.com</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--pink:#FFB1BE;--navy:#2B244D;--green:#88E47A;--orange:#DA6452;--ink:#302b43;--muted:#777386;--paper:#fff;--bg:#fff8f8;--line:#eee5e9;--soft:#fff0f2}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Nunito','Noto Sans JP',sans-serif}button,input{font:inherit}button{cursor:pointer}.top{background:var(--pink);padding:17px 20px}.topin{max-width:980px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:900;color:var(--navy);font-size:20px;text-decoration:none}.brand small{display:block;font-size:10px;letter-spacing:.15em}.back{color:var(--navy);font-size:13px;font-weight:800;text-decoration:none}.wrap{max-width:900px;margin:28px auto;padding:0 16px 60px}.hero{background:var(--navy);color:white;border-radius:24px;padding:26px 28px;margin-bottom:20px;position:relative;overflow:hidden}.eyebrow{font-size:11px;letter-spacing:.18em;color:var(--pink);font-weight:900}.hero h1{font-size:clamp(25px,5vw,38px);margin:8px 0}.hero p{margin:0;color:#e5e1f1;font-size:14px;line-height:1.8}.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:22px;margin:16px 0;box-shadow:0 5px 20px #302b4308}.section-title{font-size:17px;font-weight:900;color:var(--navy);margin:0 0 14px}.ranges{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.range{border:1px solid var(--line);background:#fff;border-radius:13px;padding:13px 8px;text-align:center;color:var(--ink);font-weight:800}.range small{display:block;color:var(--muted);font-size:11px;font-weight:600}.range.active{border:2px solid var(--orange);background:var(--soft);padding:12px 7px;color:var(--navy)}.range input{accent-color:var(--orange)}.range label{display:block;cursor:pointer}.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px}.mode{border:1px solid var(--line);border-radius:16px;padding:16px;background:white;text-align:left;color:var(--ink)}.mode.active{border:2px solid var(--navy);background:#f7f5ff;padding:15px}.mode strong{display:block;color:var(--navy);font-size:16px}.mode span{display:block;font-size:12px;color:var(--muted);margin-top:5px;line-height:1.6}.primary{border:0;border-radius:14px;background:var(--orange);color:white;font-weight:900;padding:14px 22px;width:100%;font-size:16px;margin-top:17px}.primary:disabled{opacity:.4;cursor:not-allowed}.subtle{font-size:12px;color:var(--muted);line-height:1.7}.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.stat{background:var(--soft);border-radius:12px;padding:10px 14px;font-size:12px}.stat b{font-size:18px;color:var(--navy);display:block}.hidden{display:none!important}.quizhead{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:14px}.pill{background:var(--soft);color:var(--orange);padding:6px 11px;border-radius:99px;font-size:12px;font-weight:900}.progress{height:8px;background:#f0edf2;border-radius:99px;overflow:hidden;margin:10px 0 20px}.progress div{height:100%;background:var(--green);width:0;transition:width .2s}.qjp{font-size:18px;font-weight:800;line-height:1.65;margin:12px 0}.sentence{font-family:'Nunito',sans-serif;font-size:18px;line-height:1.8;background:#faf9fc;border-radius:13px;padding:16px;margin:14px 0;color:var(--navy)}.choices{display:grid;grid-template-columns:1fr 1fr;gap:9px}.choice{background:white;border:1px solid var(--line);border-radius:12px;padding:13px;text-align:left;font-weight:800;color:var(--navy)}.choice.selected{border:2px solid var(--orange);background:var(--soft);padding:12px}.answer-input{width:100%;border:1px solid #dcd6e2;border-radius:12px;padding:14px;font-size:18px;outline:none}.answer-input:focus{border-color:var(--orange);box-shadow:0 0 0 3px #da645222}.feedback{border-radius:12px;padding:13px;margin-top:14px;font-size:14px;line-height:1.7}.good{background:#effbea;color:#285d22}.bad{background:#fff0ed;color:#8b3428}.next{margin-top:15px}.resultscore{text-align:center;padding:15px}.score{font-size:48px;font-weight:900;color:var(--navy)}.resultrow{border-top:1px solid var(--line);padding:13px 0}.resultrow b{color:var(--navy)}.resultrow .wrong{color:var(--orange)}.actions{display:flex;gap:10px;flex-wrap:wrap}.actions button{flex:1;min-width:150px}.secondary{border:1px solid var(--line);background:white;border-radius:13px;padding:13px;color:var(--navy);font-weight:800}.foot{text-align:center;color:var(--muted);font-size:11px;margin-top:28px}@media(max-width:600px){.ranges{grid-template-columns:repeat(2,1fr)}.panel{padding:17px}.modes{grid-template-columns:1fr}.hero{padding:22px}.choices{grid-template-columns:1fr}.qjp{font-size:16px}}
-</style></head><body><header class="top"><div class="topin"><a class="brand" href="/attsuu.com/">A. attsuu.com<small>ENGLISH 400</small></a><a class="back" href="/attsuu.com/">ポータルへ戻る ↗</a></div></header>
-<main class="wrap"><section class="hero"><div class="eyebrow">STUDY TOOL BY ATT SUU</div><h1>英単語400 対策</h1><p>Infinity 1・2 重要単語総復習。範囲を選んで、本番形式や全問演習に挑戦しよう。</p></section>
-<section id="home"><div class="panel"><h2 class="section-title">① 出題範囲を選択</h2><p class="subtle">50語ずつ選べます。複数の範囲を組み合わせることもできます。</p><div class="ranges" id="ranges"></div><div class="stats"><div class="stat"><b id="selected-count">0語</b>選択中</div><div class="stat"><b>400語</b>全8範囲</div></div></div>
-<div class="panel"><h2 class="section-title">② 出題モードを選択</h2><div class="modes"><button class="mode active" data-mode="exam"><strong>本番形式モード</strong><span>15問／選択5問＋記述10問<br>指定範囲からランダム出題</span></button><button class="mode" data-mode="all"><strong>全問演習モード</strong><span>指定範囲の全単語を出題<br>一度ずつ、ランダムな順番で演習</span></button></div><button class="primary" id="start" disabled>学習を開始する</button><p class="subtle">同じテスト内で同じ単語は出題されません。全問演習では選択範囲の各単語を1回ずつ出題します。</p></div>
-<div class="panel"><h2 class="section-title">学習記録</h2><div class="stats"><div class="stat"><b id="history-tests">0回</b>挑戦回数</div><div class="stat"><b id="history-rate">—</b>平均正答率</div><div class="stat"><b id="history-words">0語</b>正解した単語数（累計）</div></div></div></section>
-<section id="quiz" class="hidden"><div class="panel"><div class="quizhead"><span class="pill" id="mode-label">本番形式</span><b id="counter">1 / 15</b></div><div class="progress"><div id="bar"></div></div><div class="subtle" id="question-type"></div><div class="qjp" id="jp"></div><div class="sentence" id="sentence"></div><div id="choice-area" class="choices"></div><div id="input-area" class="hidden"><input id="answer" class="answer-input" type="text" autocomplete="off" autocapitalize="none" placeholder="英単語を入力"></div><div id="feedback" class="hidden"></div><button class="primary" id="submit">解答する</button><button class="primary next hidden" id="next">次の問題へ</button></div></section>
-<section id="result" class="hidden"><div class="panel"><div class="resultscore"><div class="eyebrow" style="color:var(--orange)">YOUR RESULT</div><div class="score" id="score">0 / 15</div><div id="rate"></div><p class="subtle" id="result-caption"></p></div><div class="actions"><button class="secondary" id="retry">間違えた問題を再挑戦</button><button class="secondary" id="homebtn">範囲選択に戻る</button></div><h2 class="section-title" style="margin-top:22px">解答一覧</h2><div id="results-list"></div></div></section>
-<div class="foot">Made for curious days. · attsuu.com</div></main>
-<script src="./data/words.json" type="application/json" id="words-data"></script>
+:root{--pink:#FFB1BE;--navy:#2B244D;--green:#88E47A;--orange:#DA6452;--ink:#302b43;--muted:#777386;--paper:#fff;--bg:#fff8f8;--line:#eee5e9;--soft:#fff0f2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Nunito','Noto Sans JP',sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+.top{background:var(--pink);padding:17px 20px}
+.topin{max-width:980px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:900;color:var(--navy);font-size:20px;text-decoration:none}
+.brand small{display:block;font-size:10px;letter-spacing:.15em}
+.back{color:var(--navy);font-size:13px;font-weight:800;text-decoration:none}
+.wrap{max-width:900px;margin:28px auto;padding:0 16px 60px}
+.hero{background:var(--navy);color:white;border-radius:24px;padding:26px 28px;margin-bottom:20px;position:relative;overflow:hidden}
+.eyebrow{font-size:11px;letter-spacing:.18em;color:var(--pink);font-weight:900}
+.hero h1{font-size:clamp(25px,5vw,38px);margin:8px 0}
+.hero p{margin:0;color:#e5e1f1;font-size:14px;line-height:1.8}
+.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:22px;margin:16px 0;box-shadow:0 5px 20px #302b4308}
+.section-title{font-size:17px;font-weight:900;color:var(--navy);margin:0 0 14px}
+.ranges{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.range{border:1px solid var(--line);background:#fff;border-radius:13px;padding:13px 8px;text-align:center;color:var(--ink);font-weight:800}
+.range small{display:block;color:var(--muted);font-size:11px;font-weight:600}
+.range.active{border:2px solid var(--orange);background:var(--soft);padding:12px 7px;color:var(--navy)}
+.range.wrong-range{border-style:dashed}
+.range.wrong-range.active{border-style:solid}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mode{border:1px solid var(--line);border-radius:16px;padding:16px;background:white;text-align:left;color:var(--ink)}
+.mode.active{border:2px solid var(--navy);background:#f7f5ff;padding:15px}
+.mode strong{display:block;color:var(--navy);font-size:16px}
+.mode span{display:block;font-size:12px;color:var(--muted);margin-top:5px;line-height:1.6}
+.primary{border:0;border-radius:14px;background:var(--orange);color:white;font-weight:900;padding:14px 22px;width:100%;font-size:16px;margin-top:17px}
+.primary:disabled{opacity:.4;cursor:not-allowed}
+.subtle{font-size:12px;color:var(--muted);line-height:1.7}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.stat{background:var(--soft);border-radius:12px;padding:10px 14px;font-size:12px}
+.stat b{font-size:18px;color:var(--navy);display:block}
+.hidden{display:none!important}
+.quizhead{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:14px}
+.pill{background:var(--soft);color:var(--orange);padding:6px 11px;border-radius:99px;font-size:12px;font-weight:900}
+.progress{height:8px;background:#f0edf2;border-radius:99px;overflow:hidden;margin:10px 0 20px}
+.progress div{height:100%;background:var(--green);width:0;transition:width .2s}
+.qjp{font-size:18px;font-weight:800;line-height:1.65;margin:12px 0}
+.sentence{font-family:'Nunito',sans-serif;font-size:18px;line-height:1.8;background:#faf9fc;border-radius:13px;padding:16px;margin:14px 0;color:var(--navy)}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.choice{background:white;border:1px solid var(--line);border-radius:12px;padding:13px;text-align:left;font-weight:800;color:var(--navy)}
+.choice.selected{border:2px solid var(--orange);background:var(--soft);padding:12px}
+.answer-input{width:100%;border:1px solid #dcd6e2;border-radius:12px;padding:14px;font-size:18px;outline:none}
+.answer-input:focus{border-color:var(--orange);box-shadow:0 0 0 3px #da645222}
+.feedback{border-radius:12px;padding:13px;margin-top:14px;font-size:14px;line-height:1.7}
+.good{background:#effbea;color:#285d22}
+.bad{background:#fff0ed;color:#8b3428}
+.next{margin-top:15px}
+.resultscore{text-align:center;padding:15px}
+.score{font-size:48px;font-weight:900;color:var(--navy)}
+.resultrow{border-top:1px solid var(--line);padding:13px 0}
+.resultrow b{color:var(--navy)}
+.resultrow .wrong{color:var(--orange)}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.actions button{flex:1;min-width:150px}
+.secondary{border:1px solid var(--line);background:white;border-radius:13px;padding:13px;color:var(--navy);font-weight:800}
+.foot{text-align:center;color:var(--muted);font-size:11px;margin-top:28px}
+@media(max-width:600px){.ranges{grid-template-columns:repeat(2,1fr)}.panel{padding:17px}.modes{grid-template-columns:1fr}.hero{padding:22px}.choices{grid-template-columns:1fr}.qjp{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="topin">
+    <a class="brand" href="/attsuu.com/">A. attsuu.com<small>ENGLISH 400</small></a>
+    <a class="back" href="/attsuu.com/">ポータルへ戻る ↗</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow">STUDY TOOL BY ATT SUU</div>
+    <h1>英単語400 対策</h1>
+    <p>Infinity 1・2 重要単語総復習。範囲を選んで、本番形式や全問演習に挑戦しよう。</p>
+  </section>
+
+  <section id="home">
+    <div class="panel">
+      <h2 class="section-title">① 出題範囲を選択</h2>
+      <p class="subtle">50語ずつ選べます。複数の範囲を組み合わせることもできます。</p>
+      <div class="ranges" id="ranges"></div>
+      <div class="stats">
+        <div class="stat"><b id="selected-count">0語</b>選択中</div>
+        <div class="stat"><b>400語</b>全8範囲</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2 class="section-title">② 出題モードを選択</h2>
+      <div class="modes">
+        <button class="mode active" data-mode="exam"><strong>本番形式モード</strong><span>15問／選択5問＋記述10問<br>指定範囲からランダム出題</span></button>
+        <button class="mode" data-mode="all"><strong>全問演習モード</strong><span>指定範囲の全単語を出題<br>一度ずつ、ランダムな順番で演習</span></button>
+      </div>
+      <button class="primary" id="start" disabled>学習を開始する</button>
+      <p class="subtle">同じテスト内で同じ単語は出題されません。全問演習では選択範囲の各単語を1回ずつ出題します。</p>
+    </div>
+
+    <div class="panel">
+      <h2 class="section-title">学習記録</h2>
+      <div class="stats">
+        <div class="stat"><b id="history-tests">0回</b>挑戦回数</div>
+        <div class="stat"><b id="history-rate">—</b>平均正答率</div>
+        <div class="stat"><b id="history-words">0語</b>正解した単語数（累計）</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="panel">
+      <div class="quizhead"><span class="pill" id="mode-label">本番形式</span><b id="counter">1 / 15</b></div>
+      <div class="progress"><div id="bar"></div></div>
+      <div class="subtle" id="question-type"></div>
+      <div class="qjp" id="jp"></div>
+      <div class="sentence" id="sentence"></div>
+      <div id="choice-area" class="choices"></div>
+      <div id="input-area" class="hidden"><input id="answer" class="answer-input" type="text" autocomplete="off" autocapitalize="none" placeholder="英単語を入力"></div>
+      <div id="feedback" class="hidden"></div>
+      <button class="primary" id="submit">解答する</button>
+      <button class="primary next hidden" id="next">次の問題へ</button>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="panel">
+      <div class="resultscore">
+        <div class="eyebrow" style="color:var(--orange)">YOUR RESULT</div>
+        <div class="score" id="score">0 / 15</div>
+        <div id="rate"></div>
+        <p class="subtle" id="result-caption"></p>
+      </div>
+      <div class="actions">
+        <button class="secondary" id="retry">間違えた問題を再挑戦</button>
+        <button class="secondary" id="homebtn">範囲選択に戻る</button>
+      </div>
+      <h2 class="section-title" style="margin-top:22px">解答一覧</h2>
+      <div id="results-list"></div>
+    </div>
+  </section>
+
+  <div class="foot">Made for curious days. · attsuu.com</div>
+</main>
+
 <script>
-let WORDS=[];let mode='exam',selected=new Set(),quiz=[],index=0,answers=[],chosen=null,answered=false;const KEY='attsuu-english400-history-v1',SESSION='attsuu-english400-session-v1';
-const $=id=>document.getElementById(id);const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
-async function init(){try{const r=await fetch('./data/words.json');WORDS=await r.json()}catch(e){alert('単語データを読み込めませんでした。GitHubに data/words.json があるか確認してください。');return}for(let i=0;i<8;i++){
-  const s=i*50+1,e=s+49;
-  const el=document.createElement('button');
+let WORDS=[];
+let mode='exam';
+let selected=new Set();
+let quiz=[];
+let index=0;
+let answers=[];
+let chosen=null;
+let answered=false;
 
-  el.type='button';
-  el.className='range';
-  el.innerHTML=`
-    <span>第${i+1}範囲</span>
-    <small>${s}〜${e}番</small>
-  `;
+const KEY='attsuu-english400-history-v1';
+const SESSION='attsuu-english400-session-v1';
+const WRONG='attsuu-english400-wrong-v1';
 
-  el.onclick=()=>{
-    if(selected.has(i)){
-      selected.delete(i);
-    }else{
-      selected.add(i);
+let wrongIds=new Set();
+try{
+  wrongIds=new Set(JSON.parse(localStorage.getItem(WRONG)||'[]'));
+}catch(e){
+  wrongIds=new Set();
+}
+
+const $=id=>document.getElementById(id);
+
+const shuffle=a=>{
+  const b=[...a];
+  for(let i=b.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [b[i],b[j]]=[b[j],b[i]];
+  }
+  return b;
+};
+
+async function init(){
+  createRangeButtons();
+
+  document.querySelectorAll('.mode').forEach(b=>{
+    b.onclick=()=>{
+      mode=b.dataset.mode;
+      document.querySelectorAll('.mode').forEach(x=>x.classList.toggle('active',x===b));
+    };
+  });
+
+  $('start').onclick=startQuiz;
+  $('submit').onclick=submitAnswer;
+  $('next').onclick=nextQuestion;
+  $('homebtn').onclick=goHome;
+  $('retry').onclick=retryWrong;
+
+  updateWrongRange();
+  updateSelectedCount();
+  loadHistory();
+  restoreSession();
+
+  try{
+    const r=await fetch('./data/words.json');
+    if(!r.ok) throw new Error('words.json not found');
+    WORDS=await r.json();
+    if(!Array.isArray(WORDS)||!WORDS.length) throw new Error('words.json is empty');
+    updateSelectedCount();
+    restoreSession();
+  }catch(e){
+    alert('単語データを読み込めませんでした。GitHubに data/words.json があるか確認してください。');
+  }
+}
+
+function createRangeButtons(){
+  for(let i=0;i<8;i++){
+    const start=i*50+1;
+    const end=start+49;
+    const el=document.createElement('button');
+    el.type='button';
+    el.className='range';
+    el.dataset.range=String(i);
+    el.innerHTML=`<span>第${i+1}範囲</span><small>${start}〜${end}番</small>`;
+    el.onclick=()=>{
+      if(selected.has(i)) selected.delete(i);
+      else selected.add(i);
+      el.classList.toggle('active',selected.has(i));
+      updateSelectedCount();
+    };
+    $('ranges').append(el);
+  }
+
+  const wrongButton=document.createElement('button');
+  wrongButton.type='button';
+  wrongButton.className='range wrong-range';
+  wrongButton.id='wrong-range';
+  wrongButton.innerHTML='<span>間違えた問題</span><small id="wrong-count">0語</small>';
+  wrongButton.onclick=()=>{
+    if(!wrongIds.size){
+      alert('まだ間違えた問題はありません。');
+      return;
     }
-
-    el.classList.toggle('active',selected.has(i));
-    $('selected-count').textContent=selected.size*50+'語';
-    $('start').disabled=!selected.size;
+    if(selected.has('wrong')) selected.delete('wrong');
+    else selected.add('wrong');
+    wrongButton.classList.toggle('active',selected.has('wrong'));
+    updateSelectedCount();
   };
+  $('ranges').append(wrongButton);
+}
 
-  $('ranges').append(el);
-}document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll('.mode').forEach(x=>x.classList.toggle('active',x===b))});$('start').onclick=startQuiz;$('submit').onclick=submitAnswer;$('next').onclick=nextQuestion;$('homebtn').onclick=goHome;$('retry').onclick=retryWrong;loadHistory();restoreSession();}
-function restoreSession(){const raw=localStorage.getItem(SESSION);if(!raw)return;try{const s=JSON.parse(raw);if(!Array.isArray(s.quiz)||!s.quiz.length)return;mode=s.mode||'exam';quiz=s.quiz;index=Math.min(s.index||0,quiz.length-1);answers=s.answers||[];selected=new Set(s.selected||[]);document.querySelectorAll('.range').forEach((el,i)=>el.classList.toggle('active',selected.has(i)));$('selected-count').textContent=selected.size*50+'語';$('start').disabled=!selected.size;show('quiz');$('mode-label').textContent=mode==='exam'?'本番形式・15問':mode==='all'?'全問演習・'+quiz.length+'問':'間違えた問題の再挑戦';renderQuestion();if(s.answered&&answers.length){const a=answers[answers.length-1];answered=true;$('feedback').className='feedback '+(a.correct?'good':'bad');$('feedback').textContent=a.correct?'正解！':`不正解。正解は「${a.word}」です。`;$('submit').classList.add('hidden');$('next').classList.remove('hidden');$('next').textContent=index===quiz.length-1?'結果を見る':'次の問題へ';}}catch(e){localStorage.removeItem(SESSION)}}
-function getPool(){return WORDS.filter(w=>selected.has(Math.floor((w.id-1)/50)))}
-function makeSentence(w){let s=w.example;const forms={paid:'pay',left:'leave',spent:'spend',done:'do',made:'make',bought:'buy',brought:'bring',thought:'think',taught:'teach',caught:'catch',felt:'feel',kept:'keep',slept:'sleep',lost:'lose',won:'win',wrote:'write',written:'write',known:'know',knew:'know',found:'find',held:'hold',told:'tell',sold:'sell',sent:'send',built:'build',heard:'hear',read:'read',said:'say',met:'meet',became:'become',began:'begin',shown:'show',shown:'show',grew:'grow',grew:'grow',drew:'draw',flew:'fly',rose:'rise',ran:'run',ate:'eat',drank:'drink',sang:'sing',swam:'swim',chosen:'choose',spoke:'speak',taken:'take',gave:'give',gone:'go',went:'go',was:'be',were:'be',is:'be',are:'be',has:'have',had:'have',does:'do',did:'do',studied:'study',tried:'try',carried:'carry',worried:'worry',stopped:'stop',planned:'plan',preferred:'prefer',referred:'refer',applied:'apply',replied:'reply',studies:'study',tries:'try',carries:'carry'};const formsFound=[];for(const [form,lemma] of Object.entries(forms))if(lemma===w.word)formsFound.push(form);const candidates=[w.word,w.word+'s',w.word+'es',w.word+'ed',w.word+'d',w.word+'ing',...formsFound];for(const f of [...new Set(candidates)].sort((a,b)=>b.length-a.length)){const re=new RegExp('\\b'+f.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i');if(re.test(s))return s.replace(re,'＿＿＿＿')}return s+'  (＿＿＿＿)'}
-function startQuiz(){const pool=shuffle(getPool());if(mode==='exam'&&pool.length<15){alert('本番形式は15語以上の範囲を選択してください。');return}quiz=mode==='exam'?pool.slice(0,15).map((w,i)=>({...w,type:i<5?'choice':'written'})):pool.map(w=>({...w,type:'written'}));index=0;answers=[];show('quiz');$('mode-label').textContent=mode==='exam'?'本番形式・15問':'全問演習・'+quiz.length+'問';renderQuestion();saveSession()}
-function show(id){['home','quiz','result'].forEach(x=>$(x).classList.toggle('hidden',x!==id))}
-function renderQuestion(){chosen=null;answered=false;const q=quiz[index];$('counter').textContent=`${index+1} / ${quiz.length}`;$('bar').style.width=(index/quiz.length*100)+'%';$('question-type').textContent=q.type==='choice'?'選択問題':'記述問題';$('jp').textContent=q.translation;$('sentence').textContent=makeSentence(q);$('feedback').className='hidden';$('feedback').textContent='';$('submit').classList.remove('hidden');$('next').classList.add('hidden');$('submit').disabled=false;$('choice-area').classList.toggle('hidden',q.type!=='choice');$('input-area').classList.toggle('hidden',q.type!=='written');$('answer').value='';if(q.type==='choice'){const opts=shuffle([q,...shuffle(WORDS.filter(w=>w.id!==q.id)).slice(0,3)]);$('choice-area').innerHTML='';opts.forEach(w=>{const b=document.createElement('button');b.className='choice';b.textContent=w.word;b.onclick=()=>{if(answered)return;chosen=w.word;document.querySelectorAll('.choice').forEach(x=>x.classList.toggle('selected',x===b))};$('choice-area').append(b)})}else $('answer').focus();}
-function submitAnswer(){if(answered)return;const q=quiz[index];let val=q.type==='choice'?chosen:$('answer').value.trim();if(!val){alert(q.type==='choice'?'選択肢を選んでください。':'英単語を入力してください。');return}const correct=val.toLowerCase()===q.word.toLowerCase();answers.push({id:q.id,word:q.word,meaning:q.meaning,translation:q.translation,example:q.example,user:val,correct});answered=true;$('feedback').className='feedback '+(correct?'good':'bad');$('feedback').textContent=correct?'正解！':`不正解。正解は「${q.word}」です。`;$('submit').classList.add('hidden');$('next').classList.remove('hidden');$('next').textContent=index===quiz.length-1?'結果を見る':'次の問題へ';saveSession()}
-function nextQuestion(){if(index<quiz.length-1){index++;renderQuestion();saveSession()}else finish()}
-function finish(){show('result');const correct=answers.filter(a=>a.correct).length;$('score').textContent=`${correct} / ${quiz.length}`;$('rate').textContent=`正答率 ${Math.round(correct/quiz.length*100)}%`;$('result-caption').textContent=mode==='exam'?'本番形式の結果です。':'選択範囲の演習が完了しました。';$('results-list').innerHTML=answers.map((a,i)=>`<div class="resultrow"><b>Q${i+1}. ${esc(a.meaning)}</b> <span class="${a.correct?'':'wrong'}">${a.correct?'○ 正解':'× 不正解'}</span><div class="subtle">あなたの回答：${esc(a.user)} ／ 正解：<b>${esc(a.word)}</b></div><div class="subtle">${esc(a.example)}</div></div>`).join('');const h=JSON.parse(localStorage.getItem(KEY)||'[]');h.push({date:new Date().toISOString(),correct,total:quiz.length,words:answers.filter(a=>a.correct).map(a=>a.id)});localStorage.setItem(KEY,JSON.stringify(h.slice(-100)));localStorage.removeItem(SESSION);loadHistory()}
-function retryWrong(){const wrong=answers.filter(a=>!a.correct);if(!wrong.length){alert('間違えた問題はありません！');return}quiz=shuffle(wrong.map(a=>WORDS.find(w=>w.id===a.id))).map(w=>({...w,type:'written'}));index=0;answers=[];mode='retry';show('quiz');$('mode-label').textContent='間違えた問題の再挑戦';renderQuestion()}
-function goHome(){localStorage.removeItem(SESSION);show('home')}
-function loadHistory(){const h=JSON.parse(localStorage.getItem(KEY)||'[]');const n=h.reduce((s,x)=>s+x.total,0),c=h.reduce((s,x)=>s+x.correct,0),ids=new Set(h.flatMap(x=>x.words||[]));$('history-tests').textContent=h.length+'回';$('history-rate').textContent=n?Math.round(c/n*100)+'%':'—';$('history-words').textContent=ids.size+'語'}
-function saveSession(){localStorage.setItem(SESSION,JSON.stringify({mode,quiz,index,answers,selected:[...selected],answered}))}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function updateWrongRange(){
+  const count=$('wrong-count');
+  if(count) count.textContent=wrongIds.size+'語';
+  const button=$('wrong-range');
+  if(button) button.classList.toggle('active',selected.has('wrong'));
+}
+
+function updateSelectedCount(){
+  const pool=getPool();
+  $('selected-count').textContent=pool.length+'語';
+  $('start').disabled=pool.length===0;
+}
+
+function restoreSession(){
+  const raw=localStorage.getItem(SESSION);
+  if(!raw) return;
+  try{
+    const s=JSON.parse(raw);
+    if(!Array.isArray(s.quiz)||!s.quiz.length) return;
+    mode=s.mode||'exam';
+    quiz=s.quiz;
+    index=Math.min(s.index||0,quiz.length-1);
+    answers=s.answers||[];
+    selected=new Set(s.selected||[]);
+
+    document.querySelectorAll('.range[data-range]').forEach(el=>{
+      const i=Number(el.dataset.range);
+      el.classList.toggle('active',selected.has(i));
+    });
+    updateWrongRange();
+    updateSelectedCount();
+
+    document.querySelectorAll('.mode').forEach(b=>{
+      b.classList.toggle('active',b.dataset.mode===mode);
+    });
+
+    show('quiz');
+    $('mode-label').textContent=mode==='exam'?'本番形式・15問':mode==='all'?'全問演習・'+quiz.length+'問':'間違えた問題の再挑戦';
+    renderQuestion();
+
+    if(s.answered&&answers.length){
+      const a=answers[answers.length-1];
+      answered=true;
+      $('feedback').className='feedback '+(a.correct?'good':'bad');
+      $('feedback').textContent=a.correct?'正解！':`不正解。正解は「${a.word}」です。`;
+      $('submit').classList.add('hidden');
+      $('next').classList.remove('hidden');
+      $('next').textContent=index===quiz.length-1?'結果を見る':'次の問題へ';
+    }
+  }catch(e){
+    localStorage.removeItem(SESSION);
+  }
+}
+
+function getPool(){
+  return WORDS.filter(w=>
+    selected.has(Math.floor((w.id-1)/50)) ||
+    (selected.has('wrong')&&wrongIds.has(w.id))
+  );
+}
+
+function makeSentence(w){
+  const s=w.example;
+  const forms={
+    paid:'pay',left:'leave',spent:'spend',done:'do',made:'make',bought:'buy',
+    brought:'bring',thought:'think',taught:'teach',caught:'catch',felt:'feel',
+    kept:'keep',slept:'sleep',lost:'lose',won:'win',wrote:'write',written:'write',
+    known:'know',knew:'know',found:'find',held:'hold',told:'tell',sold:'sell',
+    sent:'send',built:'build',heard:'hear',read:'read',said:'say',met:'meet',
+    became:'become',began:'begin',shown:'show',grew:'grow',drew:'draw',flew:'fly',
+    rose:'rise',ran:'run',ate:'eat',drank:'drink',sang:'sing',swam:'swim',
+    chosen:'choose',spoke:'speak',taken:'take',gave:'give',gone:'go',went:'go',
+    was:'be',were:'be',is:'be',are:'be',has:'have',had:'have',does:'do',did:'do',
+    studied:'study',tried:'try',carried:'carry',worried:'worry',stopped:'stop',
+    planned:'plan',preferred:'prefer',referred:'refer',applied:'apply',
+    replied:'reply',studies:'study',tries:'try',carries:'carry'
+  };
+  const formsFound=[];
+  for(const [form,lemma] of Object.entries(forms)){
+    if(lemma===w.word) formsFound.push(form);
+  }
+  const candidates=[w.word,w.word+'s',w.word+'es',w.word+'ed',w.word+'d',w.word+'ing',...formsFound];
+  for(const f of [...new Set(candidates)].sort((a,b)=>b.length-a.length)){
+    const re=new RegExp('\\b'+f.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i');
+    if(re.test(s)) return s.replace(re,'＿＿＿＿');
+  }
+  return s+'  (＿＿＿＿)';
+}
+
+function startQuiz(){
+  const pool=shuffle(getPool());
+  if(!pool.length){
+    alert('出題範囲を選択してください。');
+    return;
+  }
+  if(mode==='exam'&&pool.length<15){
+    alert('本番形式は15語以上の範囲を選択してください。');
+    return;
+  }
+  quiz=mode==='exam'
+    ?pool.slice(0,15).map((w,i)=>({...w,type:i<5?'choice':'written'}))
+    :pool.map(w=>({...w,type:'written'}));
+  index=0;
+  answers=[];
+  show('quiz');
+  $('mode-label').textContent=mode==='exam'?'本番形式・15問':'全問演習・'+quiz.length+'問';
+  renderQuestion();
+  saveSession();
+}
+
+function show(id){
+  ['home','quiz','result'].forEach(x=>$(x).classList.toggle('hidden',x!==id));
+}
+
+function renderQuestion(){
+  chosen=null;
+  answered=false;
+  const q=quiz[index];
+  $('counter').textContent=`${index+1} / ${quiz.length}`;
+  $('bar').style.width=(index/quiz.length*100)+'%';
+  $('question-type').textContent=q.type==='choice'?'選択問題':'記述問題';
+  $('jp').textContent=q.translation;
+  $('sentence').textContent=makeSentence(q);
+  $('feedback').className='hidden';
+  $('feedback').textContent='';
+  $('submit').classList.remove('hidden');
+  $('next').classList.add('hidden');
+  $('submit').disabled=false;
+  $('choice-area').classList.toggle('hidden',q.type!=='choice');
+  $('input-area').classList.toggle('hidden',q.type!=='written');
+  $('answer').value='';
+
+  if(q.type==='choice'){
+    const opts=shuffle([q,...shuffle(WORDS.filter(w=>w.id!==q.id)).slice(0,3)]);
+    $('choice-area').innerHTML='';
+    opts.forEach(w=>{
+      const b=document.createElement('button');
+      b.className='choice';
+      b.textContent=w.word;
+      b.onclick=()=>{
+        if(answered) return;
+        chosen=w.word;
+        document.querySelectorAll('.choice').forEach(x=>x.classList.toggle('selected',x===b));
+      };
+      $('choice-area').append(b);
+    });
+  }
+}
+
+function submitAnswer(){
+  if(answered) return;
+  const q=quiz[index];
+  const val=q.type==='choice'? (chosen||'') : $('answer').value.trim();
+  const correct=val.toLowerCase()===q.word.toLowerCase();
+
+  if(correct) wrongIds.delete(q.id);
+  else wrongIds.add(q.id);
+
+  localStorage.setItem(WRONG,JSON.stringify([...wrongIds]));
+  updateWrongRange();
+
+  answers.push({
+    id:q.id,
+    word:q.word,
+    meaning:q.meaning,
+    translation:q.translation,
+    example:q.example,
+    user:val,
+    correct
+  });
+
+  answered=true;
+  $('feedback').className='feedback '+(correct?'good':'bad');
+  $('feedback').textContent=correct?'正解！':`不正解。正解は「${q.word}」です。`;
+  $('submit').classList.add('hidden');
+  $('next').classList.remove('hidden');
+  $('next').textContent=index===quiz.length-1?'結果を見る':'次の問題へ';
+  saveSession();
+}
+
+function nextQuestion(){
+  if(index<quiz.length-1){
+    index++;
+    renderQuestion();
+    saveSession();
+  }else{
+    finish();
+  }
+}
+
+function finish(){
+  show('result');
+  const correct=answers.filter(a=>a.correct).length;
+  $('score').textContent=`${correct} / ${quiz.length}`;
+  $('rate').textContent=`正答率 ${Math.round(correct/quiz.length*100)}%`;
+  $('result-caption').textContent=mode==='exam'?'本番形式の結果です。':mode==='retry'?'間違えた問題の再挑戦結果です。':'選択範囲の演習が完了しました。';
+  $('results-list').innerHTML=answers.map((a,i)=>`
+    <div class="resultrow">
+      <b>Q${i+1}. ${esc(a.meaning)}</b>
+      <span class="${a.correct?'':'wrong'}">${a.correct?'○ 正解':'× 不正解'}</span>
+      <div class="subtle">あなたの回答：${a.user?esc(a.user):'（空欄）'} ／ 正解：<b>${esc(a.word)}</b></div>
+      <div class="subtle">${esc(a.example)}</div>
+    </div>
+  `).join('');
+
+  const h=JSON.parse(localStorage.getItem(KEY)||'[]');
+  h.push({
+    date:new Date().toISOString(),
+    correct,
+    total:quiz.length,
+    words:answers.filter(a=>a.correct).map(a=>a.id)
+  });
+  localStorage.setItem(KEY,JSON.stringify(h.slice(-100)));
+  localStorage.removeItem(SESSION);
+  loadHistory();
+}
+
+function retryWrong(){
+  const wrong=answers.filter(a=>!a.correct);
+  if(!wrong.length){
+    alert('間違えた問題はありません！');
+    return;
+  }
+  quiz=shuffle(wrong.map(a=>WORDS.find(w=>w.id===a.id)).filter(Boolean))
+    .map(w=>({...w,type:'written'}));
+  index=0;
+  answers=[];
+  mode='retry';
+  show('quiz');
+  $('mode-label').textContent='間違えた問題の再挑戦';
+  renderQuestion();
+  saveSession();
+}
+
+function goHome(){
+  localStorage.removeItem(SESSION);
+  updateWrongRange();
+  updateSelectedCount();
+  show('home');
+}
+
+function loadHistory(){
+  const h=JSON.parse(localStorage.getItem(KEY)||'[]');
+  const n=h.reduce((s,x)=>s+x.total,0);
+  const c=h.reduce((s,x)=>s+x.correct,0);
+  const ids=new Set(h.flatMap(x=>x.words||[]));
+  $('history-tests').textContent=h.length+'回';
+  $('history-rate').textContent=n?Math.round(c/n*100)+'%':'—';
+  $('history-words').textContent=ids.size+'語';
+}
+
+function saveSession(){
+  localStorage.setItem(SESSION,JSON.stringify({
+    mode,quiz,index,answers,selected:[...selected],answered
+  }));
+}
+
+function esc(s){
+  return String(s??'').replace(/[&<>"']/g,c=>({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+
 init();
-</script></body></html>
+</script>
+</body>
+</html>
