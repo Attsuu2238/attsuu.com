@@ -63,6 +63,15 @@
     "icon": "💎"
   },
   {
+    "title": "利用規約・プライバシーポリシー",
+    "description": "当サイトの利用規約及びプラバシーポリシーです。（最終更新2026/12/25）",
+    "url": "/attsuu.com/terms.html",
+    "category": "その他",
+    "tags": ["利用規約", "プライバシーポリシー"]
+    "status": "公開中",
+    "icon": "📎"
+  },
+  {
     "title": "鳩プリ解答 データベース (A)",
     "description": "鳩プリの解答のデータベースです。(A問題)",
     "url": "/attsuu.com/hatopuri-a.pdf",
