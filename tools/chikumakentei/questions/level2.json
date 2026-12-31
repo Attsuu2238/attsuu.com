@@ -1,0 +1,457 @@
+{
+  "version": 1,
+  "difficulty": 2,
+  "difficultyLabel": "千曲市民とかならギリ？解ける",
+  "questions": [
+    {
+      "id": "L2-001",
+      "published": true,
+      "isSample": true,
+      "category": "歴史",
+      "question": "【仮問題 01】ここに「千曲市民とかならギリ？解ける」の問題文を入力してください。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "仮の選択肢A（正式な内容に差し替え）",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "仮の選択肢B（正式な内容に差し替え）",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "仮の選択肢C（正式な内容に差し替え）",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "仮の選択肢D（正式な内容に差し替え）",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "これは動作確認用の仮解説です。正式な根拠・解説に差し替えてください。"
+    },
+    {
+      "id": "L2-002",
+      "published": true,
+      "isSample": true,
+      "category": "地理",
+      "question": "【仮問題 02】ここに「千曲市民とかならギリ？解ける」の問題文を入力してください。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "仮の選択肢A（正式な内容に差し替え）",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "仮の選択肢B（正式な内容に差し替え）",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "仮の選択肢C（正式な内容に差し替え）",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "仮の選択肢D（正式な内容に差し替え）",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "これは動作確認用の仮解説です。正式な根拠・解説に差し替えてください。"
+    },
+    {
+      "id": "L2-003",
+      "published": true,
+      "isSample": true,
+      "category": "文化",
+      "question": "【仮問題 03】ここに「千曲市民とかならギリ？解ける」の問題文を入力してください。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "仮の選択肢A（正式な内容に差し替え）",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "仮の選択肢B（正式な内容に差し替え）",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "仮の選択肢C（正式な内容に差し替え）",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "仮の選択肢D（正式な内容に差し替え）",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "これは動作確認用の仮解説です。正式な根拠・解説に差し替えてください。"
+    },
+    {
+      "id": "L2-004",
+      "published": true,
+      "isSample": true,
+      "category": "観光",
+      "question": "【仮問題 04】ここに「千曲市民とかならギリ？解ける」の問題文を入力してください。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "仮の選択肢A（正式な内容に差し替え）",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "仮の選択肢B（正式な内容に差し替え）",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "仮の選択肢C（正式な内容に差し替え）",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "仮の選択肢D（正式な内容に差し替え）",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "これは動作確認用の仮解説です。正式な根拠・解説に差し替えてください。"
+    },
+    {
+      "id": "L2-005",
+      "published": true,
+      "isSample": true,
+      "category": "産業",
+      "question": "【仮問題 05】ここに「千曲市民とかならギリ？解ける」の問題文を入力してください。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "仮の選択肢A（正式な内容に差し替え）",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "仮の選択肢B（正式な内容に差し替え）",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "仮の選択肢C（正式な内容に差し替え）",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "仮の選択肢D（正式な内容に差し替え）",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "これは動作確認用の仮解説です。正式な根拠・解説に差し替えてください。"
+    },
+    {
+      "id": "L2-006",
+      "published": true,
+      "isSample": true,
+      "category": "自然",
+      "question": "【仮問題 06】ここに「千曲市民とかならギリ？解ける」の問題文を入力してください。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "仮の選択肢A（正式な内容に差し替え）",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "仮の選択肢B（正式な内容に差し替え）",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "仮の選択肢C（正式な内容に差し替え）",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "仮の選択肢D（正式な内容に差し替え）",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "これは動作確認用の仮解説です。正式な根拠・解説に差し替えてください。"
+    },
+    {
+      "id": "L2-007",
+      "published": true,
+      "isSample": true,
+      "category": "総合",
+      "question": "【仮問題 07】ここに「千曲市民とかならギリ？解ける」の問題文を入力してください。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "仮の選択肢A（正式な内容に差し替え）",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "仮の選択肢B（正式な内容に差し替え）",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "仮の選択肢C（正式な内容に差し替え）",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "仮の選択肢D（正式な内容に差し替え）",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "これは動作確認用の仮解説です。正式な根拠・解説に差し替えてください。"
+    },
+    {
+      "id": "L2-008",
+      "published": true,
+      "isSample": true,
+      "category": "歴史",
+      "question": "【仮問題 08】ここに「千曲市民とかならギリ？解ける」の問題文を入力してください。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "仮の選択肢A（正式な内容に差し替え）",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "仮の選択肢B（正式な内容に差し替え）",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "仮の選択肢C（正式な内容に差し替え）",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "仮の選択肢D（正式な内容に差し替え）",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "これは動作確認用の仮解説です。正式な根拠・解説に差し替えてください。"
+    },
+    {
+      "id": "L2-009",
+      "published": true,
+      "isSample": true,
+      "category": "地理",
+      "question": "【仮問題 09】ここに「千曲市民とかならギリ？解ける」の問題文を入力してください。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "仮の選択肢A（正式な内容に差し替え）",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "仮の選択肢B（正式な内容に差し替え）",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "仮の選択肢C（正式な内容に差し替え）",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "仮の選択肢D（正式な内容に差し替え）",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "これは動作確認用の仮解説です。正式な根拠・解説に差し替えてください。"
+    },
+    {
+      "id": "L2-010",
+      "published": true,
+      "isSample": true,
+      "category": "文化",
+      "question": "【仮問題 10】ここに「千曲市民とかならギリ？解ける」の問題文を入力してください。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "仮の選択肢A（正式な内容に差し替え）",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "仮の選択肢B（正式な内容に差し替え）",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "仮の選択肢C（正式な内容に差し替え）",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "仮の選択肢D（正式な内容に差し替え）",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "これは動作確認用の仮解説です。正式な根拠・解説に差し替えてください。"
+    },
+    {
+      "id": "L2-011",
+      "published": true,
+      "isSample": true,
+      "category": "観光",
+      "question": "【仮問題 11】ここに「千曲市民とかならギリ？解ける」の問題文を入力してください。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "仮の選択肢A（正式な内容に差し替え）",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "仮の選択肢B（正式な内容に差し替え）",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "仮の選択肢C（正式な内容に差し替え）",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "仮の選択肢D（正式な内容に差し替え）",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "これは動作確認用の仮解説です。正式な根拠・解説に差し替えてください。"
+    },
+    {
+      "id": "L2-012",
+      "published": true,
+      "isSample": true,
+      "category": "産業",
+      "question": "【仮問題 12】ここに「千曲市民とかならギリ？解ける」の問題文を入力してください。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "仮の選択肢A（正式な内容に差し替え）",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "仮の選択肢B（正式な内容に差し替え）",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "仮の選択肢C（正式な内容に差し替え）",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "仮の選択肢D（正式な内容に差し替え）",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "これは動作確認用の仮解説です。正式な根拠・解説に差し替えてください。"
+    },
+    {
+      "id": "L2-013",
+      "published": true,
+      "isSample": true,
+      "category": "自然",
+      "question": "【仮問題 13】ここに「千曲市民とかならギリ？解ける」の問題文を入力してください。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "仮の選択肢A（正式な内容に差し替え）",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "仮の選択肢B（正式な内容に差し替え）",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "仮の選択肢C（正式な内容に差し替え）",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "仮の選択肢D（正式な内容に差し替え）",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "これは動作確認用の仮解説です。正式な根拠・解説に差し替えてください。"
+    },
+    {
+      "id": "L2-014",
+      "published": true,
+      "isSample": true,
+      "category": "総合",
+      "question": "【仮問題 14】ここに「千曲市民とかならギリ？解ける」の問題文を入力してください。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "仮の選択肢A（正式な内容に差し替え）",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "仮の選択肢B（正式な内容に差し替え）",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "仮の選択肢C（正式な内容に差し替え）",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "仮の選択肢D（正式な内容に差し替え）",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "これは動作確認用の仮解説です。正式な根拠・解説に差し替えてください。"
+    },
+    {
+      "id": "L2-015",
+      "published": true,
+      "isSample": true,
+      "category": "歴史",
+      "question": "【仮問題 15】ここに「千曲市民とかならギリ？解ける」の問題文を入力してください。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "仮の選択肢A（正式な内容に差し替え）",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "仮の選択肢B（正式な内容に差し替え）",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "仮の選択肢C（正式な内容に差し替え）",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "仮の選択肢D（正式な内容に差し替え）",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "これは動作確認用の仮解説です。正式な根拠・解説に差し替えてください。"
+    }
+  ]
+}
