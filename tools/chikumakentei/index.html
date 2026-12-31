@@ -1,1 +1,122 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFF2C7">
+  <title>ちくま検定 | 学習ツール</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="ちくま検定トップ">
+      <span class="brand-mark">ち</span>
+      <span><strong>ちくま検定</strong><small>学習ツール</small></span>
+    </a>
+    <span class="header-note">CHIKUMA QUIZ</span>
+  </header>
 
+  <main class="container">
+    <div class="sample-notice" id="sampleNotice">
+      <strong>プロトタイプ用の仮データです</strong>
+      <span>収録されている問題は動作確認用です。公開前に許可済みの問題へ差し替えてください。</span>
+    </div>
+
+    <section id="setupView" class="view">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">LEARN ABOUT CHIKUMA</p>
+          <h1>千曲市のこと、<br><em>どれくらい知ってる？</em></h1>
+          <p class="hero-lead">クイズに挑戦して、千曲市の知識を深めよう。</p>
+        </div>
+        <div class="mascot" aria-hidden="true"><span>ち</span><i>!</i></div>
+      </div>
+
+      <section class="panel">
+        <div class="section-heading">
+          <span class="step">01</span>
+          <div><h2>難易度を選ぶ</h2><p>挑戦したいレベルを1つ選択してください。</p></div>
+        </div>
+        <div class="difficulty-grid" id="difficultyGrid">
+          <button class="difficulty-card selected" data-level="1">
+            <span class="stars">★☆☆☆☆</span><strong>誰でも解ける</strong><small>まずはここから</small>
+          </button>
+          <button class="difficulty-card" data-level="2">
+            <span class="stars">★★☆☆☆</span><strong>千曲市民とかなら<br>ギリ？解ける</strong><small>地元の知識に挑戦</small>
+          </button>
+          <button class="difficulty-card" data-level="3">
+            <span class="stars">★★★☆☆</span><strong>勉強すれば<br>いけるかな</strong><small>学んだ知識を試そう</small>
+          </button>
+          <button class="difficulty-card" data-level="4">
+            <span class="stars">★★★★☆</span><strong>難問</strong><small>詳しい人向け</small>
+          </button>
+          <button class="difficulty-card" data-level="5">
+            <span class="stars">★★★★★</span><strong>クソ問</strong><small>腕試しの超難問</small>
+          </button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <span class="step">02</span>
+          <div><h2>問題数を選ぶ</h2><p>1回の挑戦で解く問題数です。</p></div>
+        </div>
+        <div class="course-grid" id="courseGrid">
+          <button class="course-card selected" data-count="5"><strong>5</strong><span>問コース</span><small>お試し</small></button>
+          <button class="course-card" data-count="10"><strong>10</strong><span>問コース</span><small>標準</small></button>
+          <button class="course-card" data-count="15"><strong>15</strong><span>問コース</span><small>じっくり</small></button>
+        </div>
+        <p class="availability" id="availability" aria-live="polite"></p>
+        <button class="primary-button" id="startButton">この設定でスタート <span>→</span></button>
+      </section>
+      <p class="footer-note">問題は各難易度の中からランダムに出題されます。</p>
+    </section>
+
+    <section id="quizView" class="view hidden">
+      <div class="quiz-topline">
+        <button class="text-button" id="quitButton">← 設定に戻る</button>
+        <span class="quiz-level" id="quizLevel"></span>
+      </div>
+      <div class="progress-meta"><strong id="questionCounter">第1問 / 全5問</strong><span id="progressPercent">20%</span></div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <article class="question-panel">
+        <div class="question-label">QUESTION <span id="questionNumber">01</span></div>
+        <h2 id="questionText"></h2>
+        <div class="choices" id="choices"></div>
+        <div id="feedback" class="feedback hidden" aria-live="polite"></div>
+        <button id="nextButton" class="primary-button next-button hidden">次の問題へ <span>→</span></button>
+      </article>
+    </section>
+
+    <section id="resultView" class="view hidden">
+      <div class="result-hero">
+        <p class="eyebrow">YOUR RESULT</p>
+        <h1>挑戦おつかれさま！</h1>
+        <p>今回の結果はこちら。</p>
+        <div class="score-card">
+          <div><span>得点</span><strong id="scoreText">8 / 10問</strong></div>
+          <div><span>正答率</span><strong id="rateText">80%</strong></div>
+        </div>
+      </div>
+      <div class="result-actions">
+        <button class="primary-button" id="retryButton">間違えた問題にもう一度挑戦 <span>→</span></button>
+        <button class="secondary-button" id="homeButton">難易度・問題数を選び直す</button>
+      </div>
+      <section class="panel result-list-panel">
+        <h2>正解した問題 <span class="count-pill correct-pill" id="correctCount">0問</span></h2>
+        <div id="correctList" class="result-list"></div>
+      </section>
+      <section class="panel result-list-panel">
+        <h2>不正解だった問題 <span class="count-pill wrong-pill" id="wrongCount">0問</span></h2>
+        <div id="wrongList" class="result-list"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer"><span>CHIKUMA KENTEI LEARNING TOOL</span><span>Prototype</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
