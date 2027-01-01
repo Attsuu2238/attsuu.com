@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "type": "route",
+  "name": "無題",
+  "category": "",
+  "note": "",
+  "data": {
+    "version": 1,
+    "type": "route",
+    "stations": {
+      "2f074dc5-9a43-4645-bd82-7b2f47b46f23": {
+        "name": "",
+        "x": 340,
+        "y": 200,
+        "labelDir": "s",
+        "symbol": "auto",
+        "labelVertical": false,
+        "kana": "",
+        "romaji": "",
+        "id": "2f074dc5-9a43-4645-bd82-7b2f47b46f23"
+      },
+      "90b79dfa-f430-4d16-b8df-43600c2006f2": {
+        "name": "軽井沢",
+        "x": 780,
+        "y": 200,
+        "labelDir": "s",
+        "symbol": "square",
+        "labelVertical": true,
+        "kana": "かるいざわ",
+        "romaji": "",
+        "id": "90b79dfa-f430-4d16-b8df-43600c2006f2"
+      },
+      "fac2522e-7df4-4d01-b2f7-0a4858f8db47": {
+        "name": "",
+        "x": 560,
+        "y": 200,
+        "labelDir": "s",
+        "symbol": "auto",
+        "labelVertical": false,
+        "kana": "",
+        "romaji": "",
+        "id": "fac2522e-7df4-4d01-b2f7-0a4858f8db47"
+      },
+      "a99c7aa3-d83c-462f-bf1f-1f82d97d66c0": {
+        "name": "あ",
+        "x": 840,
+        "y": 20,
+        "labelDir": "s",
+        "symbol": "auto",
+        "labelVertical": false,
+        "kana": "",
+        "romaji": "",
+        "id": "a99c7aa3-d83c-462f-bf1f-1f82d97d66c0"
+      },
+      "19dbe594-fc6b-4b4c-a875-56e0856d32d8": {
+        "name": "",
+        "x": 780,
+        "y": 200,
+        "labelDir": "s",
+        "symbol": "auto",
+        "labelVertical": false,
+        "kana": "",
+        "romaji": "",
+        "id": "19dbe594-fc6b-4b4c-a875-56e0856d32d8"
+      }
+    },
+    "lines": [
+      {
+        "name": "しなの鉄道線",
+        "color": "#e60012",
+        "mode": "rail",
+        "stationIds": [
+          "2f074dc5-9a43-4645-bd82-7b2f47b46f23",
+          "fac2522e-7df4-4d01-b2f7-0a4858f8db47",
+          "90b79dfa-f430-4d16-b8df-43600c2006f2"
+        ],
+        "flips": [
+          false,
+          false,
+          false
+        ],
+        "loop": false,
+        "services": [],
+        "serviceView": "off",
+        "id": "349c0ade-4299-4c6a-a2db-1867cdaa361e"
+      },
+      {
+        "name": "2号線",
+        "color": "#f39800",
+        "mode": "bus",
+        "stationIds": [
+          "a99c7aa3-d83c-462f-bf1f-1f82d97d66c0",
+          "19dbe594-fc6b-4b4c-a875-56e0856d32d8"
+        ],
+        "flips": [
+          false
+        ],
+        "loop": false,
+        "services": [],
+        "serviceView": "off",
+        "id": "248ffb35-e06d-41f6-8ea9-b0002be6ff38"
+      }
+    ],
+    "badges": {},
+    "parallel": true,
+    "legend": true,
+    "objects": {}
+  }
+}

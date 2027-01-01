@@ -1,1 +1,193 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>路線図ビューアー</title>
+<style>
+:root { color-scheme: light; --navy:#2B244D; --pink:#FFB1BE; --green:#88E47A; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif; color:var(--navy); background:#f5f4f8; }
+header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 18px; background:var(--navy); color:white; flex-wrap:wrap; }
+h1 { font-size:18px; margin:0; font-weight:700; }
+.toolbar { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+button,.file-label { border:0; border-radius:8px; padding:9px 12px; background:white; color:var(--navy); font-weight:650; cursor:pointer; font-size:14px; }
+button:hover,.file-label:hover { background:#ffe5e9; }
+input[type=file] { display:none; }
+main { padding:14px; max-width:1400px; margin:auto; }
+.info { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin:0 2px 10px; font-size:13px; }
+#status { color:#5b5870; }
+#mapWrap { height: min(72vh,760px); min-height:380px; background:white; border:1px solid #dedbe7; border-radius:12px; overflow:hidden; position:relative; box-shadow:0 3px 14px #2b244d12; }
+svg { width:100%; height:100%; display:block; touch-action:none; cursor:grab; user-select:none; }
+svg.dragging { cursor:grabbing; }
+.route-line { fill:none; stroke-linecap:round; stroke-linejoin:round; }
+.station { stroke:#fff; stroke-width:2.5; cursor:pointer; }
+.station-label { fill:var(--navy); font-size:15px; font-weight:650; paint-order:stroke; stroke:white; stroke-width:4px; stroke-linejoin:round; pointer-events:none; }
+.station-label.vertical { writing-mode:vertical-rl; }
+.station-hit { fill:transparent; cursor:pointer; }
+.legend { display:flex; gap:12px 18px; flex-wrap:wrap; padding:12px 4px 2px; }
+.legend-item { display:flex; align-items:center; gap:7px; font-size:13px; }
+.legend-color { width:28px; height:5px; border-radius:4px; }
+#detail { margin-top:12px; background:white; border:1px solid #dedbe7; border-radius:10px; padding:12px 14px; min-height:48px; font-size:14px; }
+#detail strong { font-size:15px; }
+.empty { color:#777; }
+@media(max-width:600px) {
+ header { align-items:flex-start; }
+ h1 { width:100%; }
+ #mapWrap { height:65vh; min-height:330px; }
+ .station-label { font-size:13px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>路線図ビューアー</h1>
+  <div class="toolbar">
+    <label class="file-label" for="jsonFile">JSONを読み込む</label>
+    <input id="jsonFile" type="file" accept=".json,application/json">
+    <button id="zoomIn" type="button">＋</button>
+    <button id="zoomOut" type="button">－</button>
+    <button id="reset" type="button">全体表示</button>
+  </div>
+</header>
+<main>
+  <div class="info">
+    <span id="mapTitle">無題</span>
+    <span id="status">サンプルJSONを表示中</span>
+  </div>
+  <div id="mapWrap">
+    <svg id="map" viewBox="0 0 1000 600" role="img" aria-label="路線図">
+      <g id="drawing"></g>
+    </svg>
+  </div>
+  <div class="legend" id="legend"></div>
+  <section id="detail"><span class="empty">駅・停留所をクリックすると情報を表示します。</span></section>
+</main>
+<script>
+const SAMPLE = {"version": 1, "type": "route", "name": "無題", "category": "", "note": "", "data": {"version": 1, "type": "route", "stations": {"2f074dc5-9a43-4645-bd82-7b2f47b46f23": {"name": "", "x": 340, "y": 200, "labelDir": "s", "symbol": "auto", "labelVertical": false, "kana": "", "romaji": "", "id": "2f074dc5-9a43-4645-bd82-7b2f47b46f23"}, "90b79dfa-f430-4d16-b8df-43600c2006f2": {"name": "軽井沢", "x": 780, "y": 200, "labelDir": "s", "symbol": "square", "labelVertical": true, "kana": "かるいざわ", "romaji": "", "id": "90b79dfa-f430-4d16-b8df-43600c2006f2"}, "fac2522e-7df4-4d01-b2f7-0a4858f8db47": {"name": "", "x": 560, "y": 200, "labelDir": "s", "symbol": "auto", "labelVertical": false, "kana": "", "romaji": "", "id": "fac2522e-7df4-4d01-b2f7-0a4858f8db47"}, "a99c7aa3-d83c-462f-bf1f-1f82d97d66c0": {"name": "あ", "x": 840, "y": 20, "labelDir": "s", "symbol": "auto", "labelVertical": false, "kana": "", "romaji": "", "id": "a99c7aa3-d83c-462f-bf1f-1f82d97d66c0"}, "19dbe594-fc6b-4b4c-a875-56e0856d32d8": {"name": "", "x": 780, "y": 200, "labelDir": "s", "symbol": "auto", "labelVertical": false, "kana": "", "romaji": "", "id": "19dbe594-fc6b-4b4c-a875-56e0856d32d8"}}, "lines": [{"name": "しなの鉄道線", "color": "#e60012", "mode": "rail", "stationIds": ["2f074dc5-9a43-4645-bd82-7b2f47b46f23", "fac2522e-7df4-4d01-b2f7-0a4858f8db47", "90b79dfa-f430-4d16-b8df-43600c2006f2"], "flips": [false, false, false], "loop": false, "services": [], "serviceView": "off", "id": "349c0ade-4299-4c6a-a2db-1867cdaa361e"}, {"name": "2号線", "color": "#f39800", "mode": "bus", "stationIds": ["a99c7aa3-d83c-462f-bf1f-1f82d97d66c0", "19dbe594-fc6b-4b4c-a875-56e0856d32d8"], "flips": [false], "loop": false, "services": [], "serviceView": "off", "id": "248ffb35-e06d-41f6-8ea9-b0002be6ff38"}], "badges": {}, "parallel": true, "legend": true, "objects": {}}};
+const svg = document.getElementById('map');
+const drawing = document.getElementById('drawing');
+const legend = document.getElementById('legend');
+const detail = document.getElementById('detail');
+const titleEl = document.getElementById('mapTitle');
+const statusEl = document.getElementById('status');
+let currentData = SAMPLE;
+let baseBounds = {x:0,y:0,w:1000,h:600};
+let view = {...baseBounds};
+let pointer = null;
+let dragStart = null;
 
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function getModel(json) {
+  const d = json?.data || json;
+  if (!d || !d.stations || !Array.isArray(d.lines)) throw new Error('このJSONには stations または lines がありません。');
+  return {meta:json, data:d};
+}
+function fitBounds(stations) {
+  const pts = Object.values(stations).filter(s => Number.isFinite(+s.x) && Number.isFinite(+s.y));
+  if (!pts.length) return {x:0,y:0,w:1000,h:600};
+  let minX=Math.min(...pts.map(p=>+p.x)), maxX=Math.max(...pts.map(p=>+p.x));
+  let minY=Math.min(...pts.map(p=>+p.y)), maxY=Math.max(...pts.map(p=>+p.y));
+  let w=Math.max(maxX-minX,240), h=Math.max(maxY-minY,160);
+  const pad=Math.max(w,h)*0.18+50;
+  return {x:minX-pad,y:minY-pad,w:w+pad*2,h:h+pad*2};
+}
+function setView(v) {
+  view = v;
+  svg.setAttribute('viewBox', `${v.x} ${v.y} ${v.w} ${v.h}`);
+}
+function render(json) {
+  const model = getModel(json), d=model.data, stations=d.stations;
+  currentData=json;
+  titleEl.textContent = json.name || d.name || '路線図';
+  baseBounds=fitBounds(stations); setView({...baseBounds});
+  drawing.innerHTML=''; legend.innerHTML='';
+  const lineLayer=document.createElementNS('http://www.w3.org/2000/svg','g');
+  const stationLayer=document.createElementNS('http://www.w3.org/2000/svg','g');
+  d.lines.forEach((line, idx) => {
+    const pts=(line.stationIds||[]).map(id=>stations[id]).filter(s=>s && Number.isFinite(+s.x) && Number.isFinite(+s.y));
+    if (pts.length >= 2) {
+      const path=document.createElementNS('http://www.w3.org/2000/svg','polyline');
+      path.setAttribute('points',pts.map(p=>`${+p.x},${+p.y}`).join(' '));
+      path.setAttribute('class','route-line');
+      path.setAttribute('stroke',line.color || '#555');
+      path.setAttribute('stroke-width',line.mode==='bus'?7:9);
+      path.setAttribute('opacity','0.92');
+      lineLayer.appendChild(path);
+    }
+    const item=document.createElement('div');
+    item.className='legend-item';
+    item.innerHTML=`<span class="legend-color" style="background:${esc(line.color||'#555')}"></span><span>${esc(line.name||'名称未設定')}（${line.mode==='bus'?'バス':line.mode==='rail'?'鉄道':esc(line.mode||'その他')}）</span>`;
+    legend.appendChild(item);
+  });
+  Object.entries(stations).forEach(([id,s]) => {
+    if (!Number.isFinite(+s.x) || !Number.isFinite(+s.y)) return;
+    const g=document.createElementNS('http://www.w3.org/2000/svg','g');
+    g.setAttribute('transform',`translate(${+s.x} ${+s.y})`);
+    g.style.cursor='pointer';
+    const circle=document.createElementNS('http://www.w3.org/2000/svg', s.symbol==='square'?'rect':'circle');
+    if (s.symbol==='square') { circle.setAttribute('x',-7);circle.setAttribute('y',-7);circle.setAttribute('width',14);circle.setAttribute('height',14); }
+    else { circle.setAttribute('r',7); }
+    circle.setAttribute('fill','#2B244D'); circle.setAttribute('class','station');
+    g.appendChild(circle);
+    if (s.name) {
+      const text=document.createElementNS('http://www.w3.org/2000/svg','text');
+      text.setAttribute('x', s.labelDir==='w'?-13:s.labelDir==='e'?13:0);
+      text.setAttribute('y', s.labelDir==='n'?-13:s.labelDir==='s'?25:5);
+      text.setAttribute('text-anchor',s.labelDir==='w'?'end':s.labelDir==='e'?'start':'middle');
+      text.setAttribute('class','station-label'+(s.labelVertical?' vertical':''));
+      text.textContent=s.name;
+      g.appendChild(text);
+    }
+    g.addEventListener('click', ev => {
+      ev.stopPropagation();
+      const used=(d.lines||[]).filter(l=>(l.stationIds||[]).includes(id));
+      detail.innerHTML=`<strong>${esc(s.name||'名称未設定')}</strong>${s.kana?`<div>読み：${esc(s.kana)}</div>`:''}${s.romaji?`<div>ローマ字：${esc(s.romaji)}</div>`:''}<div>接続路線：${used.length?used.map(l=>esc(l.name||'名称未設定')).join('、'):'なし'}</div>`;
+    });
+    stationLayer.appendChild(g);
+  });
+  drawing.append(lineLayer,stationLayer);
+  statusEl.textContent=`路線 ${d.lines.length} 本 ／ 駅・停留所 ${Object.keys(stations).length} か所`;
+  detail.innerHTML='<span class="empty">駅・停留所をクリックすると情報を表示します。</span>';
+}
+function zoom(factor, cx=(view.x+view.w/2), cy=(view.y+view.h/2)) {
+  const nw=view.w*factor, nh=view.h*factor;
+  const rx=(cx-view.x)/view.w, ry=(cy-view.y)/view.h;
+  setView({x:cx-rx*nw,y:cy-ry*nh,w:nw,h:nh});
+}
+function svgPoint(e) {
+  const p=svg.createSVGPoint(); p.x=e.clientX;p.y=e.clientY;
+  return p.matrixTransform(svg.getScreenCTM().inverse());
+}
+svg.addEventListener('pointerdown',e=>{
+  if(e.target.closest && e.target.closest('g[transform]')) return;
+  pointer=e.pointerId; dragStart={screenX:e.clientX,screenY:e.clientY,view:{...view}};
+  svg.setPointerCapture(pointer); svg.classList.add('dragging');
+});
+svg.addEventListener('pointermove',e=>{
+  if(pointer!==e.pointerId || !dragStart) return;
+  const rect=svg.getBoundingClientRect();
+  const dx=(e.clientX-dragStart.screenX)*dragStart.view.w/rect.width;
+  const dy=(e.clientY-dragStart.screenY)*dragStart.view.h/rect.height;
+  setView({...dragStart.view,x:dragStart.view.x-dx,y:dragStart.view.y-dy});
+});
+function endDrag(){pointer=null;dragStart=null;svg.classList.remove('dragging');}
+svg.addEventListener('pointerup',endDrag); svg.addEventListener('pointercancel',endDrag);
+svg.addEventListener('wheel',e=>{
+  e.preventDefault(); const p=svgPoint(e); zoom(e.deltaY<0?0.85:1.18,p.x,p.y);
+},{passive:false});
+document.getElementById('zoomIn').onclick=()=>zoom(0.8);
+document.getElementById('zoomOut').onclick=()=>zoom(1.25);
+document.getElementById('reset').onclick=()=>setView({...baseBounds});
+document.getElementById('jsonFile').addEventListener('change',async e=>{
+  const file=e.target.files?.[0]; if(!file)return;
+  try { const json=JSON.parse(await file.text()); render(json); statusEl.textContent+=` ／ ${file.name}`; }
+  catch(err) { alert('JSONを読み込めませんでした：'+err.message); }
+  e.target.value='';
+});
+try { render(SAMPLE); } catch(e) { statusEl.textContent=e.message; }
+</script>
+</body>
+</html>
