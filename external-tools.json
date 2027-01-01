@@ -17,6 +17,14 @@
     "icon": "🧭"
   },
   {
+    "title": "花譜さんのYouTube",
+    "description": "花譜さんのYouTubeアカウントのトップに飛びます。",
+    "url": "https://youtube.com/@virtual_kaf?si=ByX0heXzvjszWKzn",
+    "category": "花譜",
+    "tags": ["花譜", "YouTube"],
+    "icon": "KAF"
+  },
+  {
     "title": "DeepL",
     "description": "翻訳サイトです。テキスト以外にもファイルや音声からも訳せます。",
     "url": "https://www.deepl.com/ja/translator",
